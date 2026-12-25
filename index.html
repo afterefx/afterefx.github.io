@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christopher Carlisle · Android developer</title>
-<meta name="description" content="Christopher Carlisle is an Android developer in San Antonio, TX working in Kotlin, Java and Jetpack Compose.">
+<meta name="description" content="Christopher Carlisle builds Android apps with Kotlin and Jetpack Compose.">
 <style>
 @font-face{font-family:Bricolage;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -66,20 +66,6 @@ h1{font-size:clamp(3.4rem,10vw,7.2rem);font-weight:800;letter-spacing:-.045em;li
 .js .js-only{display:flex}
 .js p.js-only{display:block}
 
-/* history graph */
-.log{list-style:none}
-.log>li{display:grid;grid-template-columns:150px 1fr;column-gap:56px;position:relative;padding-bottom:44px}
-.log>li::before{content:"";position:absolute;left:177px;top:10px;bottom:-10px;width:3px;background:var(--violet)}
-.log>li:last-child::before{display:none}
-.log>li::after{content:"";position:absolute;left:170px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--violet)}
-.log>li:first-child::after{background:var(--green);border-color:var(--violet)}
-.when{font-size:.85rem;color:var(--muted);padding-top:4px}
-.log h3{font-size:1.4rem}
-.team{color:var(--muted);margin-bottom:10px}
-.log ul{padding-left:18px;max-width:68ch}
-.log ul li{margin-bottom:6px}
-.log li li::marker{color:var(--violet)}
-
 pre{background:#0b1f28;color:#d9eae3;border-radius:16px;padding:28px;overflow-x:auto;font-size:.9rem;line-height:1.9}
 pre i{color:#a98bff;font-style:normal}
 pre em{color:#3ddc84;font-style:normal}
@@ -89,14 +75,9 @@ pre em{color:#3ddc84;font-style:normal}
 .card h3{font-size:1.5rem;margin-bottom:10px}
 .card p{margin-bottom:14px}
 
-.contact h2{font-size:clamp(2.4rem,6vw,4rem)}
-footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
 
 @media (max-width:820px){
   .hero{grid-template-columns:1fr}
-  .log>li{grid-template-columns:1fr;padding-left:36px}
-  .log>li::before{left:7px}
-  .log>li::after{left:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer{transition:none}}
 </style>
@@ -106,7 +87,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
 <header><div class="wrap">
   <a href="#top">afterefx</a>
   <nav aria-label="Sections">
-    <a href="#history">History</a><a href="#stack">Stack</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a href="#stack">Stack</a><a href="#projects">Projects</a>
   </nav>
 </div></header>
 
@@ -114,68 +95,22 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
 <div class="wrap hero">
   <div>
     <h1>Christopher<br>Carlisle</h1>
-    <p class="lede">Android developer in San Antonio, TX. I build apps in Kotlin and Compose, and the pipelines and tooling that help teams ship them.</p>
+    <p class="lede">I build Android apps in Kotlin and Compose, and the tooling that helps ship them.</p>
     <div class="actions">
       <a class="btn primary" href="https://github.com/afterefx">GitHub profile</a>
-      <a class="btn" href="Christophers%20Resume.pdf">Résumé (PDF)</a>
     </div>
   </div>
 
   <div class="js-only" style="flex-direction:column">
     <div class="phone" id="phone">
-      <div class="bar"><button class="burger" id="burger" aria-label="Open navigation drawer" aria-expanded="false">☰</button><strong id="title">Now</strong></div>
+      <div class="bar"><button class="burger" id="burger" aria-label="Open navigation drawer" aria-expanded="false">☰</button><strong id="title">Apps</strong></div>
       <ul class="screen" id="screen" aria-live="polite"></ul>
       <div class="tabs" id="tabs"></div>
       <div class="drawer" id="drawer"></div>
     </div>
     <label class="flag mono"><input type="checkbox" id="flag" checked> remoteConfig.bottomNav</label>
-    <p class="note">I once led this navigation swap. Try the flag.</p>
   </div>
 </div>
-
-<section id="history"><div class="wrap">
-  <h2>Commit history</h2>
-  <ol class="log">
-    <li><div class="when mono">2021 – present</div><div>
-      <h3>Senior Software Engineer</h3><p class="team">USAA · Native Build Team</p>
-      <ul>
-        <li>Built a service that turns GitLab webhooks into VictoriaMetrics events, powering Grafana dashboards and alerts for the mobile CI pipeline.</li>
-        <li>Built a tool that groups failed CI jobs by cause, to prioritize common environment problems.</li>
-        <li>Moved the Android codebase to a Gradle version catalog and jetified libraries to cut build times.</li>
-        <li>Automated change requests from the pipeline. Release maintainer and on-call rotation.</li>
-      </ul></div></li>
-    <li><div class="when mono">2021</div><div>
-      <h3>Senior Software Engineer</h3><p class="team">USAA · Native Infrastructure Team</p>
-      <ul>
-        <li>Shipped a Docker image for CI to ease the resource load of 16 physical machines.</li>
-        <li>Added URL path mapping to the in-house Jetpack Navigation layer, and wrote WebView JavaScript plugins.</li>
-      </ul></div></li>
-    <li><div class="when mono">2018 – 2021</div><div>
-      <h3>Senior Software Engineer</h3><p class="team">USAA · Native Experiences Team</p>
-      <ul>
-        <li>Led Compose adoption for new work and built a shared Compose component library.</li>
-        <li>Led the move from navigation drawer to bottom bar, switchable by remote config.</li>
-        <li>Created and maintained an Android CodeLab covering Dagger, Retrofit, RxJava and MVVM.</li>
-      </ul></div></li>
-    <li><div class="when mono">2016 – 2018</div><div>
-      <h3>Software Developer I</h3><p class="team">USAA · Native Experiences Team</p>
-      <ul>
-        <li>Helped champion Kotlin adoption for Android.</li>
-        <li>Developed and taught an enterprise Git course, and mentored new teammates.</li>
-      </ul></div></li>
-    <li><div class="when mono">2013 – 2016</div><div>
-      <h3>Software Developer III and II</h3><p class="team">USAA · Mobile Maintenance and Native Experiences</p>
-      <ul>
-        <li>Helped modernize the Android app for KitKat in six months with full feature rewrites.</li>
-        <li>Designed a wrapper for runtime permission requests, and helped build a reactive authentication layer.</li>
-        <li>Founding member of USAA's Android Developer Community.</li>
-      </ul></div></li>
-    <li><div class="when mono">2012 – 2013</div><div>
-      <h3>Computer Systems Engineer III</h3><p class="team">USAA · Mainframe Automation Team</p></div></li>
-    <li><div class="when mono">2011</div><div>
-      <h3>B.S. Computer Science</h3><p class="team">Texas A&amp;M University – Corpus Christi</p></div></li>
-  </ol>
-</div></section>
 
 <section id="stack"><div class="wrap">
   <h2>Stack</h2>
@@ -206,21 +141,14 @@ daily     = [<em>"Vim"</em>, <em>"Zsh"</em>, <em>"Postman"</em>, <em>"Beyond Com
   </div>
 </div></section>
 
-<section id="contact" class="contact"><div class="wrap">
-  <h2>Say hello</h2>
-  <p><a href="mailto:jobs.for.christopher@gmail.com">jobs.for.christopher@gmail.com</a></p>
-  <p><a href="https://github.com/afterefx">github.com/afterefx</a></p>
-</div></section>
 </main>
-
-<footer><div class="wrap">Christopher Carlisle · San Antonio, TX</div></footer>
 
 <script>
 document.documentElement.classList.add('js');
 const screens = {
-  Now: [['Senior Software Engineer','USAA, Native Build Team'],['CI observability','GitLab, VictoriaMetrics, Grafana'],['Faster builds','Gradle version catalog'],['Releases','Maintainer and on-call']],
-  Skills: [['Kotlin and Java','Android SDK'],['Jetpack Compose','Component libraries'],['Hilt and Dagger','Dependency injection'],['Docker and Git','Pipelines and tooling']],
-  Projects: [['WallHeaven','Wallpaper app, Compose and MVI'],['Prorate calculator','On this site'],['Android CodeLab','Training for developers at USAA']]
+  Apps: [['Kotlin and Java','Android SDK'],['Jetpack Compose','UI toolkit']],
+  Skills: [['Hilt and Dagger','Dependency injection'],['Retrofit and Coil','Networking and images'],['Docker and Git','Tooling']],
+  Projects: [['WallHeaven','Wallpaper app, Compose and MVI'],['Prorate calculator','On this site']]
 };
 const $ = id => document.getElementById(id);
 const phone = $('phone'), burger = $('burger');
@@ -252,7 +180,7 @@ $('flag').onchange = e => {
   setOpen(!e.target.checked);
 };
 phone.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
-show('Now');
+show('Apps');
 </script>
 </body>
 </html>
