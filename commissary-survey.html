@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Form NCPR-1138 | Neighbor Commissary Patronage Assessment</title>
+<style>
+  :root {
+    --navy: #112e51;
+    --navy-2: #205493;
+    --red: #b31b1b;
+    --gold: #c9a227;
+    --ink: #1b1b1b;
+    --muted: #5b616b;
+    --line: #aeb0b5;
+    --paper: #ffffff;
+    --bg: #f1f1f1;
+    --focus: #2491ff;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .banner {
+    background: #f0f0f0;
+    border-bottom: 1px solid #dfe1e2;
+    font-size: 12px;
+    padding: 4px 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .flag {
+    width: 16px; height: 11px; flex: none;
+    background:
+      linear-gradient(var(--navy) 0 0) 0 0 / 7px 6px no-repeat,
+      repeating-linear-gradient(#b31b1b 0 1px, #fff 1px 2px);
+    box-shadow: 0 0 0 1px #ccc;
+  }
+  header.agency {
+    background: var(--navy);
+    color: #fff;
+    border-bottom: 4px solid var(--gold);
+  }
+  .agency-inner {
+    max-width: 960px; margin: 0 auto; padding: 18px 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .seal { width: 76px; height: 76px; flex: none; }
+  .agency h1 { margin: 0; font: 700 20px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .3px; }
+  .agency p { margin: 2px 0 0; font-size: 13px; opacity: .85; text-transform: uppercase; letter-spacing: 1px; }
+
+  main { max-width: 960px; margin: 24px auto 48px; padding: 0 16px; }
+  .form {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+  .form-head {
+    display: grid; grid-template-columns: 1fr auto;
+    border-bottom: 2px solid var(--ink);
+  }
+  .form-head .title { padding: 16px 20px; border-right: 1px solid var(--ink); }
+  .form-head .title h2 { margin: 0; font: 700 22px/1.2 Georgia, serif; text-transform: uppercase; }
+  .form-head .title div { font-size: 13px; color: var(--muted); }
+  .form-head .meta { padding: 10px 16px; font-size: 12px; min-width: 220px; }
+  .form-head .meta b { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); }
+  .form-head .meta span { display: block; margin-bottom: 6px; font-family: "Courier New", monospace; }
+
+  .notice {
+    margin: 0; padding: 12px 20px; font-size: 12.5px;
+    border-bottom: 1px solid var(--line); background: #fafafa;
+  }
+  .notice strong { text-transform: uppercase; }
+  .alert {
+    margin: 16px 20px 0; padding: 12px 16px;
+    border-left: 6px solid var(--gold); background: #faf3d1; font-size: 14px;
+  }
+
+  fieldset { border: 0; margin: 0; padding: 0; }
+  section.part { border-top: 1px solid var(--ink); margin-top: 20px; }
+  section.part:first-of-type { margin-top: 16px; }
+  .part-title {
+    background: var(--ink); color: #fff; margin: 0;
+    padding: 6px 20px; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .q { padding: 14px 20px; border-bottom: 1px solid #dfe1e2; }
+  .q:last-child { border-bottom: 0; }
+  .q > label, .q > legend {
+    display: block; font-weight: 600; margin-bottom: 6px; padding: 0;
+  }
+  .num { font-family: "Courier New", monospace; color: var(--muted); margin-right: 6px; }
+  .hint { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+  .req { color: var(--red); }
+  input[type=text], input[type=number], input[type=date], select, textarea {
+    font: inherit; width: 100%; max-width: 460px;
+    padding: 8px 10px; border: 1px solid #565c65; border-radius: 0; background: #fff;
+  }
+  textarea { max-width: 100%; min-height: 90px; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 0;
+  }
+  .opts { display: grid; gap: 6px; }
+  .opts.cols { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .opts label { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; cursor: pointer; }
+  .opts input { margin-top: 4px; accent-color: var(--navy-2); }
+  .scale { display: flex; flex-wrap: wrap; gap: 0; }
+  .scale label {
+    flex: 1 1 90px; text-align: center; border: 1px solid var(--line); margin: 0 -1px -1px 0;
+    padding: 8px 4px; font-size: 13px; cursor: pointer; display: block;
+  }
+  .scale input { display: block; margin: 0 auto 4px; accent-color: var(--navy-2); }
+
+  .cert { padding: 16px 20px; font-size: 14px; }
+  .sig-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 12px; }
+  .sig-row input { max-width: none; font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 22px; }
+  .sig-row input[type=date] { font-family: inherit; font-size: 16px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; padding: 16px 20px 24px; }
+  button {
+    font: 700 16px/1 inherit; font-family: inherit; padding: 12px 22px; cursor: pointer; border-radius: 4px;
+  }
+  .btn-primary { background: var(--navy-2); color: #fff; border: 0; }
+  .btn-primary:hover { background: var(--navy); }
+  .btn-secondary { background: #fff; color: var(--navy-2); border: 2px solid var(--navy-2); }
+
+  .form-foot {
+    border-top: 2px solid var(--ink); display: flex; justify-content: space-between;
+    padding: 6px 20px; font-size: 11px; font-family: "Courier New", monospace; color: var(--muted);
+  }
+
+  dialog {
+    max-width: 560px; width: calc(100% - 32px); padding: 0; border: 1px solid var(--ink);
+    box-shadow: 0 10px 40px rgba(0,0,0,.35);
+  }
+  dialog::backdrop { background: rgba(17, 46, 81, .6); }
+  .dlg-head { background: var(--navy); color: #fff; padding: 12px 20px; font-weight: 700; border-bottom: 4px solid var(--gold); }
+  .dlg-body { padding: 20px; }
+  .case { font-family: "Courier New", monospace; font-size: 20px; background: #f0f0f0; padding: 8px 12px; display: inline-block; letter-spacing: 1px; }
+  .stamp {
+    display: inline-block; margin: 12px 0; padding: 6px 14px; border: 4px double var(--red);
+    color: var(--red); font: 900 22px/1 "Courier New", monospace; text-transform: uppercase;
+    transform: rotate(-6deg); opacity: .85;
+  }
+  .reveal { font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 12px; }
+
+  footer.site { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 32px; }
+
+  @media (max-width: 640px) {
+    .form-head { grid-template-columns: 1fr; }
+    .form-head .title { border-right: 0; border-bottom: 1px solid var(--ink); }
+    .sig-row { grid-template-columns: 1fr; }
+    .seal { width: 56px; height: 56px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .banner, .actions, footer.site { display: none; }
+    main { margin: 0; }
+    .form { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner"><span class="flag" aria-hidden="true"></span> An official-looking website of the Neighborhood Commissary Patronage Review Board</div>
+
+<header class="agency">
+  <div class="agency-inner">
+    <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="Seal of the Neighborhood Commissary Patronage Review Board">
+      <defs>
+        <path id="ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/>
+      </defs>
+      <circle cx="50" cy="50" r="49" fill="#c9a227"/>
+      <circle cx="50" cy="50" r="46" fill="#112e51"/>
+      <circle cx="50" cy="50" r="30" fill="#fff" stroke="#c9a227" stroke-width="2"/>
+      <text font-size="7.2" font-weight="700" fill="#fff" letter-spacing="1.1" font-family="Georgia, serif">
+        <textPath href="#ring">NEIGHBORHOOD COMMISSARY • PATRONAGE REVIEW BOARD •</textPath>
+      </text>
+      <!-- shopping cart -->
+      <g fill="none" stroke="#112e51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 38h6l5 18h17l5-12H40"/>
+      </g>
+      <circle cx="45" cy="62" r="2.8" fill="#112e51"/>
+      <circle cx="58" cy="62" r="2.8" fill="#112e51"/>
+      <!-- rotisserie chicken-ish star -->
+      <path d="M50 29l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#b31b1b"/>
+      <text x="50" y="74" text-anchor="middle" font-size="6" font-weight="700" fill="#112e51" font-family="Georgia, serif">EST. 2026</text>
+    </svg>
+    <div>
+      <h1>Neighborhood Commissary Patronage Review Board</h1>
+      <p>Carlisle Barracks Area Field Office &middot; Grocery Compliance Division</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <form class="form" id="survey" novalidate>
+    <div class="form-head">
+      <div class="title">
+        <h2>Neighbor Commissary Patronage Assessment</h2>
+        <div>Annual Self-Reporting Questionnaire for Indirect Beneficiaries of Commissary Groceries</div>
+      </div>
+      <div class="meta">
+        <b>Form No.</b><span>NCPR-1138 (Rev. 12/2026)</span>
+        <b>Control No.</b><span>0451-RTSC-CHKN</span>
+        <b>Expires</b><span>When the chicken runs out</span>
+      </div>
+    </div>
+
+    <p class="notice">
+      <strong>Privacy Act Statement.</strong> Authority: 5 Neighborly Code &sect;12(b), &ldquo;Sharing Is Caring.&rdquo;
+      Purpose: To assess the scope, frequency and deliciousness of commissary-sourced groceries received by persons residing
+      on our street. Routine Uses: Information may be shared with the household that has been doing all the driving.
+      Disclosure: Voluntary; however, failure to respond may result in a reduction of future rotisserie chicken allocations.
+    </p>
+    <p class="notice">
+      <strong>Paperwork Reduction Act Notice.</strong> Public reporting burden for this collection is estimated to average
+      4 minutes per response, or 11 minutes if you stop to look in the fridge. Send comments regarding this burden estimate
+      to the person standing in your driveway.
+    </p>
+
+    <div class="alert" role="note">
+      <strong>NOTICE:</strong> Records indicate your household has received one (1) or more grocery items originating from
+      the Carlisle Barracks Commissary. Please complete all sections. Fields marked <span class="req">*</span> are required.
+    </div>
+
+    <!-- PART I -->
+    <section class="part">
+      <h3 class="part-title">Part I &mdash; Respondent Identification</h3>
+      <div class="q">
+        <label for="name"><span class="num">1.</span>Full Name of Head of Grocery-Receiving Household <span class="req">*</span></label>
+        <input type="text" id="name" name="name" autocomplete="off" required>
+      </div>
+      <div class="q">
+        <label for="address"><span class="num">2.</span>House Number (approximate is fine, we know where you live)</label>
+        <input type="text" id="address" name="address" autocomplete="off">
+      </div>
+      <fieldset class="q">
+        <legend><span class="num">3.</span>Relationship to Sponsor (the neighbor with the ID card) <span class="req">*</span></legend>
+        <div class="opts cols">
+          <label><input type="radio" name="relationship" value="adjacent" required> Adjacent neighbor</label>
+          <label><input type="radio" name="relationship" value="across"> Across-the-street neighbor</label>
+          <label><input type="radio" name="relationship" value="two-down"> Two-houses-down neighbor</label>
+          <label><input type="radio" name="relationship" value="cul-de-sac"> Cul-de-sac associate</label>
+          <label><input type="radio" name="relationship" value="friend"> Friend (self-declared)</label>
+          <label><input type="radio" name="relationship" value="unknown"> &ldquo;Who?&rdquo;</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- PART II -->
+    <section class="part">
+      <h3 class="part-title">Part II &mdash; Patronage Activity</h3>
+      <div class="q">
+        <label for="freq"><span class="num">4.</span>Frequency of Commissary Grocery Receipt <span class="req">*</span></label>
+        <select id="freq" name="freq" required>
+          <option value="">&mdash; Select &mdash;</option>
+          <option>Once (honestly, just once)</option>
+          <option>Monthly</option>
+          <option>Weekly</option>
+          <option>Every time the sponsor's car pulls in</option>
+          <option>I have a standing order</option>
+          <option>I have a laminated list in their glovebox</option>
+        </select>
+      </div>
+      <fieldset class="q">
+        <legend><span class="num">5.</span>Items Received (check all that apply)</legend>
+        <div class="opts cols">
+          <label><input type="checkbox" name="items" value="chicken"> Rotisserie chicken</label>
+          <label><input type="checkbox" name="items" value="steak"> Steaks (the good ones)</label>
+          <label><input type="checkbox" name="items" value="bulk"> Bulk paper products</label>
+          <label><input type="checkbox" name="items" value="snacks"> Snacks &ldquo;for the kids&rdquo;</label>
+          <label><input type="checkbox" name="items" value="coffee"> Coffee, quantity: concerning</label>
+          <label><input type="checkbox" name="items" value="produce"> Produce</label>
+          <label><input type="checkbox" name="items" value="cake"> Sheet cake for an unrelated event</label>
+          <label><input type="checkbox" name="items" value="unsure"> Unsure; it just appears</label>
+        </div>
+      </fieldset>
+      <div class="q">
+        <label for="savings"><span class="num">6.</span>Estimated Cumulative Savings to Date (USD) <span class="req">*</span>
+          <span class="hint">Round up. The Board already has.</span>
+        </label>
+        <input type="number" id="savings" name="savings" min="0" step="0.01" inputmode="decimal" required>
+      </div>
+      <fieldset class="q">
+        <legend><span class="num">7.</span>Have you ever reimbursed the sponsor in full and on time?</legend>
+        <div class="opts">
+          <label><input type="radio" name="reimburse" value="yes"> Yes</label>
+          <label><input type="radio" name="reimburse" value="venmo"> I said &ldquo;I'll Venmo you&rdquo;</label>
+          <label><input type="radio" name="reimburse" value="cookies"> Paid in baked goods (please describe in Remarks)</label>
+          <label><input type="radio" name="reimburse" value="no"> I decline to answer on the advice of counsel</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- PART III -->
+    <section class="part">
+      <h3 class="part-title">Part III &mdash; Gratitude Compliance</h3>
+      <fieldset class="q">
+        <legend><span class="num">8.</span>Rate your current level of appreciation for the sponsor household <span class="req">*</span></legend>
+        <div class="scale">
+          <label><input type="radio" name="gratitude" value="1" required>1<br>Minimal</label>
+          <label><input type="radio" name="gratitude" value="2">2<br>Adequate</label>
+          <label><input type="radio" name="gratitude" value="3">3<br>Notable</label>
+          <label><input type="radio" name="gratitude" value="4">4<br>Profound</label>
+          <label><input type="radio" name="gratitude" value="5">5<br>Would name a child after them</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend><span class="num">9.</span>Have you returned the reusable grocery bags?</legend>
+        <div class="opts">
+          <label><input type="radio" name="bags" value="yes"> Yes, all of them</label>
+          <label><input type="radio" name="bags" value="some"> Some of them</label>
+          <label><input type="radio" name="bags" value="mine"> They are my bags now</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend><span class="num">10.</span>Proposed Restitution (check all that apply)</legend>
+        <div class="opts cols">
+          <label><input type="checkbox" name="restitution" value="snow"> Shovel their driveway</label>
+          <label><input type="checkbox" name="restitution" value="dinner"> Host a dinner (using said groceries)</label>
+          <label><input type="checkbox" name="restitution" value="mow"> Mow their lawn, once, with feeling</label>
+          <label><input type="checkbox" name="restitution" value="pets"> Watch their pets</label>
+          <label><input type="checkbox" name="restitution" value="beer"> Provide a beverage of their choosing</label>
+          <label><input type="checkbox" name="restitution" value="praise"> Speak highly of them at the block party</label>
+        </div>
+      </fieldset>
+      <div class="q">
+        <label for="remarks"><span class="num">11.</span>Remarks
+          <span class="hint">Use this space to explain any irregularities, express remorse, or request additional chicken.</span>
+        </label>
+        <textarea id="remarks" name="remarks"></textarea>
+      </div>
+    </section>
+
+    <!-- PART IV -->
+    <section class="part">
+      <h3 class="part-title">Part IV &mdash; Certification</h3>
+      <div class="cert">
+        <label class="opts"><span><input type="checkbox" id="certify" name="certify" required>
+          <strong>I certify</strong> under penalty of mild neighborly side-eye that the information provided above is true,
+          complete and only slightly embellished, and that I will continue to wave enthusiastically when the sponsor drives by. <span class="req">*</span>
+        </span></label>
+        <div class="sig-row">
+          <div>
+            <label for="sig" class="hint">Signature of Respondent</label>
+            <input type="text" id="sig" name="sig" autocomplete="off" placeholder="Sign here">
+          </div>
+          <div>
+            <label for="date" class="hint">Date</label>
+            <input type="date" id="date" name="date">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="submit" class="btn-primary">Submit Assessment</button>
+      <button type="reset" class="btn-secondary">Clear Form</button>
+    </div>
+
+    <div class="form-foot">
+      <span>NCPR FORM 1138, DEC 2026</span>
+      <span>PREVIOUS EDITIONS ARE DELICIOUS</span>
+      <span>Page 1 of 1</span>
+    </div>
+  </form>
+</main>
+
+<footer class="site">
+  Neighborhood Commissary Patronage Review Board &middot; Not affiliated with any actual government agency, the U.S. Army,
+  or the Defense Commissary Agency. No data entered on this page leaves your device.
+</footer>
+
+<dialog id="result" aria-labelledby="dlg-title">
+  <div class="dlg-head" id="dlg-title">Submission Received</div>
+  <div class="dlg-body">
+    <p>Thank you, <strong id="r-name"></strong>. Your assessment has been logged under case number:</p>
+    <p class="case" id="r-case"></p>
+    <div><span class="stamp" id="r-stamp"></span></div>
+    <p id="r-finding"></p>
+    <p id="r-action"></p>
+    <p class="reveal">
+      Just kidding. This is not a real government form, nothing was sent anywhere, and nobody is in trouble.
+      Your friendly neighbor just wanted a laugh. Happy holidays! 🍗
+    </p>
+    <form method="dialog"><button class="btn-primary">Close</button></form>
+  </div>
+</dialog>
+
+<script>
+  const form = document.getElementById('survey');
+  const dlg = document.getElementById('result');
+  document.getElementById('date').valueAsDate = new Date();
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const data = new FormData(form);
+    const name = (data.get('name') || 'Respondent').trim();
+    const savings = Number(data.get('savings')) || 0;
+    const gratitude = Number(data.get('gratitude')) || 1;
+    const items = data.getAll('items');
+    const restitution = data.getAll('restitution');
+
+    const chickens = Math.max(1, Math.round(savings / 4.99));
+    const year = new Date().getFullYear();
+    const caseNo = `NCPR-${year}-${String(Math.floor(Math.random() * 900000) + 100000)}`;
+
+    let stamp, finding;
+    if (gratitude >= 5 && restitution.length >= 3) {
+      stamp = 'Exemplary';
+      finding = 'The Board finds your gratitude levels exemplary. You are hereby awarded the Order of the Rotisserie Chicken, First Class.';
+    } else if (gratitude >= 3) {
+      stamp = 'Approved';
+      finding = 'The Board finds you in substantial compliance with neighborly gratitude standards.';
+    } else {
+      stamp = 'Under Review';
+      finding = 'The Board has flagged your gratitude levels for further review. Please expect a knock on the door, possibly with a casserole.';
+    }
+
+    let action = `Based on reported savings of $${savings.toFixed(2)}, you owe the sponsor household approximately ${chickens} rotisserie chicken${chickens === 1 ? '' : 's'} worth of appreciation`;
+    if (data.get('bags') === 'mine') action += ', plus the return of all reusable grocery bags';
+    if (items.includes('coffee')) action += ', and an explanation regarding the coffee';
+    action += restitution.length
+      ? `. Your offer to "${form.querySelector(`input[value="${restitution[0]}"]`).parentElement.textContent.trim()}" has been noted and will be enforced.`
+      : '. You offered no restitution. This has been noted.';
+
+    document.getElementById('r-name').textContent = name;
+    document.getElementById('r-case').textContent = caseNo;
+    document.getElementById('r-stamp').textContent = stamp;
+    document.getElementById('r-finding').textContent = finding;
+    document.getElementById('r-action').textContent = action;
+    dlg.showModal();
+  });
+</script>
+</body>
+</html>
