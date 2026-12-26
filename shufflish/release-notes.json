@@ -1,4 +1,7 @@
 [
+  {"id": 2, "notes": [
+    "With large text, the buttons on the home screen keep their words whole."
+  ]},
   {"id": 1, "notes": [
     "The update notice says what’s new before you update."
   ]}
