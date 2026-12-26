@@ -180,6 +180,7 @@
   .receipt div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
   .receipt .total { border-top: 1px dashed #b8c4ce; margin-top: 8px; padding-top: 8px; font-weight: 700; }
   .receipt .center { justify-content: center; color: var(--muted); }
+  .receipt .st { color: var(--star); font-size: 18px; line-height: 1; letter-spacing: 1px; }
   .verdict { font-size: 17px; max-width: 520px; margin: 0 auto 12px; }
   .joke { color: var(--muted); font-size: 14px; max-width: 520px; margin: 18px auto 0; padding-top: 16px; border-top: 1px solid var(--line); }
 
@@ -230,26 +231,26 @@
     <section class="step active" data-label="Welcome">
       <div class="hero">
         <span class="badge">&#128722; Neighbor Shopper Survey</span>
-        <h1>How was your commissary experience?</h1>
-        <p class="lead">Our records show you recently enjoyed groceries from the Carlisle Barracks Commissary, delivered by a
-          generous neighbor. We'd love your feedback!</p>
+        <h1>How was your visit to the Carlisle Commissary?</h1>
+        <p class="lead">Thank you for shopping with us! We're always working to make your neighborhood grocery pickup
+          the best on the block, and we'd love to hear about your recent visit.</p>
         <ul>
           <li>Takes about 3 minutes</li>
-          <li>Your answers help us improve neighborly grocery runs</li>
-          <li>Rotisserie chicken counts are estimates only</li>
+          <li>Your feedback goes straight to store management (they're in the kitchen)</li>
+          <li>There are no wrong answers, but there are very right ones</li>
         </ul>
         <div class="reward">
-          <span aria-hidden="true">&#127831;</span>
-          <span><strong>Complete the survey</strong> for a chance to remain on the grocery run list in 2027!</span>
+          <span aria-hidden="true">&#127873;</span>
+          <span><strong>Thank you for being a valued neighbor.</strong> Your input helps us keep the shelves stocked and the porch light on.</span>
         </div>
       </div>
       <div class="nav"><button type="button" class="btn-primary" data-next>Start survey &rarr;</button></div>
     </section>
 
-    <!-- STEP 1: About you -->
-    <section class="step" data-label="About you">
-      <h2>About you</h2>
-      <p class="lead">Tell us a little about yourself.</p>
+    <!-- STEP 1: Your visit -->
+    <section class="step" data-label="Your visit">
+      <h2>Your visit</h2>
+      <p class="lead">Tell us a little about your most recent trip.</p>
 
       <div class="q" data-required>
         <label class="qlabel" for="name">First and last name <span class="req">*</span></label>
@@ -258,80 +259,41 @@
       </div>
 
       <fieldset class="q" data-required>
-        <legend>How do you know the shopper who brings you commissary groceries? <span class="req">*</span></legend>
+        <legend>How did you receive your groceries? <span class="req">*</span></legend>
         <div class="choices">
-          <label class="choice"><input type="radio" name="relationship" value="next door"><span>Next-door neighbor</span></label>
-          <label class="choice"><input type="radio" name="relationship" value="across the street"><span>Across the street</span></label>
-          <label class="choice"><input type="radio" name="relationship" value="down the block"><span>Down the block</span></label>
-          <label class="choice"><input type="radio" name="relationship" value="cul-de-sac"><span>Fellow cul-de-sac resident</span></label>
-          <label class="choice"><input type="radio" name="relationship" value="friend"><span>Friend (self-declared)</span></label>
-          <label class="choice"><input type="radio" name="relationship" value="unknown"><span>Honestly, not sure</span></label>
+          <label class="choice"><input type="radio" name="visit" value="Front door pickup"><span>Front door pickup</span></label>
+          <label class="choice"><input type="radio" name="visit" value="Came inside"><span>Came inside to shop</span></label>
+          <label class="choice"><input type="radio" name="visit" value="Porch drop-off"><span>Porch drop-off</span></label>
+          <label class="choice"><input type="radio" name="visit" value="Driveway handoff"><span>Driveway handoff</span></label>
+          <label class="choice"><input type="radio" name="visit" value="Stayed to chat"><span>Pickup plus a long chat</span></label>
+          <label class="choice"><input type="radio" name="visit" value="Delivered"><span>Delivered to my door</span></label>
         </div>
         <div class="error">Please make a selection.</div>
       </fieldset>
 
-      <div class="q" data-required>
-        <label class="qlabel" for="freq">How often do you receive commissary groceries? <span class="req">*</span></label>
+      <div class="q">
+        <label class="qlabel" for="freq">How often do you shop at the Carlisle Commissary?</label>
         <select id="freq" name="freq">
           <option value="">Choose one&hellip;</option>
-          <option>Just once (really, just once)</option>
+          <option>This was my first visit</option>
+          <option>Every now and then</option>
           <option>About once a month</option>
           <option>Weekly</option>
-          <option>Every time their car pulls in</option>
-          <option>I have a standing order</option>
-          <option>I keep a list in their glovebox</option>
+          <option>I'm basically a regular</option>
         </select>
-        <div class="error">Please choose how often.</div>
       </div>
-
-      <div class="nav">
-        <button type="button" class="btn-ghost" data-back>&larr; Back</button>
-        <button type="button" class="btn-primary" data-next>Next &rarr;</button>
-      </div>
-    </section>
-
-    <!-- STEP 2: Your shopping -->
-    <section class="step" data-label="Your groceries">
-      <h2>Your groceries</h2>
-      <p class="lead">Help us understand what's been showing up at your door.</p>
 
       <fieldset class="q">
-        <legend>Which items have you received? <span class="hint">Select all that apply.</span></legend>
+        <legend>What did you pick up today? <span class="hint">Select all that apply.</span></legend>
         <div class="choices">
           <label class="choice"><input type="checkbox" name="items" value="chicken"><span>Rotisserie chicken</span></label>
-          <label class="choice"><input type="checkbox" name="items" value="steak"><span>Steaks (the good ones)</span></label>
-          <label class="choice"><input type="checkbox" name="items" value="paper"><span>Bulk paper towels</span></label>
-          <label class="choice"><input type="checkbox" name="items" value="snacks"><span>Snacks &ldquo;for the kids&rdquo;</span></label>
-          <label class="choice"><input type="checkbox" name="items" value="coffee"><span>Coffee (a concerning amount)</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="meat"><span>Meat &amp; seafood</span></label>
           <label class="choice"><input type="checkbox" name="items" value="produce"><span>Fresh produce</span></label>
-          <label class="choice"><input type="checkbox" name="items" value="cake"><span>Bakery sheet cake</span></label>
-          <label class="choice"><input type="checkbox" name="items" value="mystery"><span>Not sure, it just appears</span></label>
-        </div>
-      </fieldset>
-
-      <div class="q" data-required>
-        <label class="qlabel" for="savings">About how much have you saved compared to the regular grocery store? <span class="req">*</span>
-          <span class="hint">Feel free to round up. We did.</span></label>
-        <div class="money"><input type="number" id="savings" name="savings" min="0" step="1" inputmode="numeric" placeholder="0"></div>
-        <div class="error">Please enter an amount (a guess is fine).</div>
-      </div>
-
-      <fieldset class="q">
-        <legend>How do you usually pay your shopper back?</legend>
-        <div class="choices one">
-          <label class="choice"><input type="radio" name="pay" value="cash"><span>Promptly, in full</span></label>
-          <label class="choice"><input type="radio" name="pay" value="venmo"><span>&ldquo;I'll Venmo you&rdquo;</span></label>
-          <label class="choice"><input type="radio" name="pay" value="cookies"><span>Baked goods</span></label>
-          <label class="choice"><input type="radio" name="pay" value="vibes"><span>Good vibes and a friendly wave</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="q">
-        <legend>Have you returned the reusable grocery bags?</legend>
-        <div class="choices">
-          <label class="choice"><input type="radio" name="bags" value="all"><span>Yes, all of them</span></label>
-          <label class="choice"><input type="radio" name="bags" value="some"><span>Some of them</span></label>
-          <label class="choice"><input type="radio" name="bags" value="mine"><span>They're my bags now</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="dairy"><span>Dairy &amp; eggs</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="bakery"><span>Bakery</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="pantry"><span>Pantry staples</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="household"><span>Household &amp; paper goods</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="snacks"><span>Snacks</span></label>
         </div>
       </fieldset>
 
@@ -341,15 +303,89 @@
       </div>
     </section>
 
-    <!-- STEP 3: Ratings -->
-    <section class="step" data-label="Rate your experience">
-      <h2>Rate your experience</h2>
-      <p class="lead">Please rate the following parts of your neighbor-assisted commissary experience.</p>
+    <!-- STEP 2: Access & convenience -->
+    <section class="step" data-label="Access &amp; convenience">
+      <h2>Access &amp; convenience</h2>
+      <p class="lead">How easy was it to get to us and get your groceries?</p>
 
       <fieldset class="q">
-        <legend>Overall satisfaction</legend>
-        <div class="rating-row"><span class="rl">Freshness of groceries</span>
-          <span class="stars" role="radiogroup" aria-label="Freshness of groceries">
+        <legend>Please rate the following</legend>
+        <div class="rating-row"><span class="rl">Finding the store (our house)</span>
+          <span class="stars" role="radiogroup" aria-label="Finding the store">
+            <input type="radio" id="a5" name="find" value="5"><label for="a5" title="5 stars">&#9733;</label>
+            <input type="radio" id="a4" name="find" value="4"><label for="a4" title="4 stars">&#9733;</label>
+            <input type="radio" id="a3" name="find" value="3"><label for="a3" title="3 stars">&#9733;</label>
+            <input type="radio" id="a2" name="find" value="2"><label for="a2" title="2 stars">&#9733;</label>
+            <input type="radio" id="a1" name="find" value="1"><label for="a1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+        <div class="rating-row"><span class="rl">Parking availability (driveway &amp; curb)</span>
+          <span class="stars" role="radiogroup" aria-label="Parking availability">
+            <input type="radio" id="b5" name="parking" value="5"><label for="b5" title="5 stars">&#9733;</label>
+            <input type="radio" id="b4" name="parking" value="4"><label for="b4" title="4 stars">&#9733;</label>
+            <input type="radio" id="b3" name="parking" value="3"><label for="b3" title="3 stars">&#9733;</label>
+            <input type="radio" id="b2" name="parking" value="2"><label for="b2" title="2 stars">&#9733;</label>
+            <input type="radio" id="b1" name="parking" value="1"><label for="b1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+        <div class="rating-row"><span class="rl">Ease of entry (walkway, steps, front door)</span>
+          <span class="stars" role="radiogroup" aria-label="Ease of entry">
+            <input type="radio" id="c5" name="entry" value="5"><label for="c5" title="5 stars">&#9733;</label>
+            <input type="radio" id="c4" name="entry" value="4"><label for="c4" title="4 stars">&#9733;</label>
+            <input type="radio" id="c3" name="entry" value="3"><label for="c3" title="3 stars">&#9733;</label>
+            <input type="radio" id="c2" name="entry" value="2"><label for="c2" title="2 stars">&#9733;</label>
+            <input type="radio" id="c1" name="entry" value="1"><label for="c1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+        <div class="rating-row"><span class="rl">Store hours</span>
+          <span class="stars" role="radiogroup" aria-label="Store hours">
+            <input type="radio" id="h5" name="hours" value="5"><label for="h5" title="5 stars">&#9733;</label>
+            <input type="radio" id="h4" name="hours" value="4"><label for="h4" title="4 stars">&#9733;</label>
+            <input type="radio" id="h3" name="hours" value="3"><label for="h3" title="3 stars">&#9733;</label>
+            <input type="radio" id="h2" name="hours" value="2"><label for="h2" title="2 stars">&#9733;</label>
+            <input type="radio" id="h1" name="hours" value="1"><label for="h1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-required>
+        <legend>Overall, how easy was it to access the commissary? <span class="req">*</span></legend>
+        <div class="faces">
+          <label><input type="radio" name="ease" value="1"><span><b>&#128547;</b>Very difficult</span></label>
+          <label><input type="radio" name="ease" value="2"><span><b>&#128533;</b>Difficult</span></label>
+          <label><input type="radio" name="ease" value="3"><span><b>&#128528;</b>Okay</span></label>
+          <label><input type="radio" name="ease" value="4"><span><b>&#128578;</b>Easy</span></label>
+          <label><input type="radio" name="ease" value="5"><span><b>&#128513;</b>Easier than the real one</span></label>
+        </div>
+        <div class="error">Please pick the face that fits.</div>
+      </fieldset>
+
+      <div class="q">
+        <label class="qlabel" for="wait">How long did you wait at the door?</label>
+        <select id="wait" name="wait">
+          <option value="">Choose one&hellip;</option>
+          <option>Door opened before I knocked</option>
+          <option>Less than a minute</option>
+          <option>Long enough to admire the decorations</option>
+          <option>Long enough to send a text</option>
+        </select>
+      </div>
+
+      <div class="nav">
+        <button type="button" class="btn-ghost" data-back>&larr; Back</button>
+        <button type="button" class="btn-primary" data-next>Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Store & products -->
+    <section class="step" data-label="Store &amp; products">
+      <h2>Store &amp; products</h2>
+      <p class="lead">Tell us about the quality of our products and our store.</p>
+
+      <fieldset class="q">
+        <legend>Product freshness</legend>
+        <div class="rating-row"><span class="rl">Produce</span>
+          <span class="stars" role="radiogroup" aria-label="Produce freshness">
             <input type="radio" id="f5" name="fresh" value="5"><label for="f5" title="5 stars">&#9733;</label>
             <input type="radio" id="f4" name="fresh" value="4"><label for="f4" title="4 stars">&#9733;</label>
             <input type="radio" id="f3" name="fresh" value="3"><label for="f3" title="3 stars">&#9733;</label>
@@ -357,40 +393,94 @@
             <input type="radio" id="f1" name="fresh" value="1"><label for="f1" title="1 star">&#9733;</label>
           </span>
         </div>
-        <div class="rating-row"><span class="rl">Delivery speed (driveway to door)</span>
-          <span class="stars" role="radiogroup" aria-label="Delivery speed">
-            <input type="radio" id="d5" name="speed" value="5"><label for="d5" title="5 stars">&#9733;</label>
-            <input type="radio" id="d4" name="speed" value="4"><label for="d4" title="4 stars">&#9733;</label>
-            <input type="radio" id="d3" name="speed" value="3"><label for="d3" title="3 stars">&#9733;</label>
-            <input type="radio" id="d2" name="speed" value="2"><label for="d2" title="2 stars">&#9733;</label>
-            <input type="radio" id="d1" name="speed" value="1"><label for="d1" title="1 star">&#9733;</label>
+        <div class="rating-row"><span class="rl">Meat &amp; dairy kept cold</span>
+          <span class="stars" role="radiogroup" aria-label="Meat and dairy kept cold">
+            <input type="radio" id="m5" name="cold" value="5"><label for="m5" title="5 stars">&#9733;</label>
+            <input type="radio" id="m4" name="cold" value="4"><label for="m4" title="4 stars">&#9733;</label>
+            <input type="radio" id="m3" name="cold" value="3"><label for="m3" title="3 stars">&#9733;</label>
+            <input type="radio" id="m2" name="cold" value="2"><label for="m2" title="2 stars">&#9733;</label>
+            <input type="radio" id="m1" name="cold" value="1"><label for="m1" title="1 star">&#9733;</label>
           </span>
         </div>
-        <div class="rating-row"><span class="rl">Your shopper's patience with your list</span>
-          <span class="stars" role="radiogroup" aria-label="Shopper patience">
-            <input type="radio" id="p5" name="patience" value="5"><label for="p5" title="5 stars">&#9733;</label>
-            <input type="radio" id="p4" name="patience" value="4"><label for="p4" title="4 stars">&#9733;</label>
-            <input type="radio" id="p3" name="patience" value="3"><label for="p3" title="3 stars">&#9733;</label>
-            <input type="radio" id="p2" name="patience" value="2"><label for="p2" title="2 stars">&#9733;</label>
-            <input type="radio" id="p1" name="patience" value="1"><label for="p1" title="1 star">&#9733;</label>
+        <div class="rating-row"><span class="rl">Rotisserie chicken still warm</span>
+          <span class="stars" role="radiogroup" aria-label="Rotisserie chicken still warm">
+            <input type="radio" id="r5" name="warm" value="5"><label for="r5" title="5 stars">&#9733;</label>
+            <input type="radio" id="r4" name="warm" value="4"><label for="r4" title="4 stars">&#9733;</label>
+            <input type="radio" id="r3" name="warm" value="3"><label for="r3" title="3 stars">&#9733;</label>
+            <input type="radio" id="r2" name="warm" value="2"><label for="r2" title="2 stars">&#9733;</label>
+            <input type="radio" id="r1" name="warm" value="1"><label for="r1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+        <div class="rating-row"><span class="rl">Product selection</span>
+          <span class="stars" role="radiogroup" aria-label="Product selection">
+            <input type="radio" id="s5" name="selection" value="5"><label for="s5" title="5 stars">&#9733;</label>
+            <input type="radio" id="s4" name="selection" value="4"><label for="s4" title="4 stars">&#9733;</label>
+            <input type="radio" id="s3" name="selection" value="3"><label for="s3" title="3 stars">&#9733;</label>
+            <input type="radio" id="s2" name="selection" value="2"><label for="s2" title="2 stars">&#9733;</label>
+            <input type="radio" id="s1" name="selection" value="1"><label for="s1" title="1 star">&#9733;</label>
           </span>
         </div>
       </fieldset>
 
       <fieldset class="q" data-required>
-        <legend>How grateful are you to your shopper right now? <span class="req">*</span></legend>
+        <legend>How clean was the store (house) during your visit? <span class="req">*</span></legend>
         <div class="faces">
-          <label><input type="radio" name="gratitude" value="1"><span><b>&#128528;</b>Meh</span></label>
-          <label><input type="radio" name="gratitude" value="2"><span><b>&#128578;</b>Thankful</span></label>
-          <label><input type="radio" name="gratitude" value="3"><span><b>&#128522;</b>Very thankful</span></label>
-          <label><input type="radio" name="gratitude" value="4"><span><b>&#129392;</b>Deeply moved</span></label>
-          <label><input type="radio" name="gratitude" value="5"><span><b>&#128557;</b>Would name a child after them</span></label>
+          <label><input type="radio" name="clean" value="1"><span><b>&#128565;</b>Needs attention</span></label>
+          <label><input type="radio" name="clean" value="2"><span><b>&#128533;</b>Lived-in</span></label>
+          <label><input type="radio" name="clean" value="3"><span><b>&#128528;</b>Tidy enough</span></label>
+          <label><input type="radio" name="clean" value="4"><span><b>&#128578;</b>Very clean</span></label>
+          <label><input type="radio" name="clean" value="5"><span><b>&#10024;</b>Spotless, were you expecting company?</span></label>
         </div>
         <div class="error">Please pick the face that fits.</div>
       </fieldset>
 
+      <fieldset class="q">
+        <legend>Which of these did you notice? <span class="hint">Select all that apply.</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="noticed" value="smell"><span>Store smelled great</span></label>
+          <label class="choice"><input type="checkbox" name="noticed" value="floors"><span>Floors were clear</span></label>
+          <label class="choice"><input type="checkbox" name="noticed" value="decor"><span>Festive decorations</span></label>
+          <label class="choice"><input type="checkbox" name="noticed" value="greeter"><span>Friendly greeter (dog/cat/kid)</span></label>
+          <label class="choice"><input type="checkbox" name="noticed" value="music"><span>Pleasant background music</span></label>
+          <label class="choice"><input type="checkbox" name="noticed" value="temp"><span>Comfortable temperature</span></label>
+        </div>
+      </fieldset>
+
+      <div class="nav">
+        <button type="button" class="btn-ghost" data-back>&larr; Back</button>
+        <button type="button" class="btn-primary" data-next>Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: Staff & overall -->
+    <section class="step" data-label="Staff &amp; overall">
+      <h2>Staff &amp; overall experience</h2>
+      <p class="lead">Almost done! Just a few more questions.</p>
+
+      <fieldset class="q">
+        <legend>Customer service</legend>
+        <div class="rating-row"><span class="rl">Staff friendliness</span>
+          <span class="stars" role="radiogroup" aria-label="Staff friendliness">
+            <input type="radio" id="t5" name="staff" value="5"><label for="t5" title="5 stars">&#9733;</label>
+            <input type="radio" id="t4" name="staff" value="4"><label for="t4" title="4 stars">&#9733;</label>
+            <input type="radio" id="t3" name="staff" value="3"><label for="t3" title="3 stars">&#9733;</label>
+            <input type="radio" id="t2" name="staff" value="2"><label for="t2" title="2 stars">&#9733;</label>
+            <input type="radio" id="t1" name="staff" value="1"><label for="t1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+        <div class="rating-row"><span class="rl">Order accuracy (got what you asked for)</span>
+          <span class="stars" role="radiogroup" aria-label="Order accuracy">
+            <input type="radio" id="o5" name="accuracy" value="5"><label for="o5" title="5 stars">&#9733;</label>
+            <input type="radio" id="o4" name="accuracy" value="4"><label for="o4" title="4 stars">&#9733;</label>
+            <input type="radio" id="o3" name="accuracy" value="3"><label for="o3" title="3 stars">&#9733;</label>
+            <input type="radio" id="o2" name="accuracy" value="2"><label for="o2" title="2 stars">&#9733;</label>
+            <input type="radio" id="o1" name="accuracy" value="1"><label for="o1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+      </fieldset>
+
       <fieldset class="q" data-required>
-        <legend>How likely are you to recommend your neighbor's grocery runs to a friend? <span class="req">*</span></legend>
+        <legend>How likely are you to recommend the Carlisle Commissary to another neighbor? <span class="req">*</span></legend>
         <div class="nps">
           <label><input type="radio" name="nps" value="0"><span>0</span></label>
           <label><input type="radio" name="nps" value="1"><span>1</span></label>
@@ -404,46 +494,26 @@
           <label><input type="radio" name="nps" value="9"><span>9</span></label>
           <label><input type="radio" name="nps" value="10"><span>10</span></label>
         </div>
-        <div class="nps-ends"><span>Not likely</span><span>Extremely likely (please don't, they're busy)</span></div>
+        <div class="nps-ends"><span>Not likely</span><span>Extremely likely</span></div>
         <div class="error">Please choose a number.</div>
       </fieldset>
 
-      <div class="nav">
-        <button type="button" class="btn-ghost" data-back>&larr; Back</button>
-        <button type="button" class="btn-primary" data-next>Next &rarr;</button>
-      </div>
-    </section>
-
-    <!-- STEP 4: Wrap up -->
-    <section class="step" data-label="Almost done">
-      <h2>Almost done!</h2>
-      <p class="lead">A couple more questions and you're finished.</p>
-
       <fieldset class="q">
-        <legend>How would you like to say thanks? <span class="hint">Select all that apply.</span></legend>
+        <legend>Which new services would you like us to offer? <span class="hint">Select all that apply.</span></legend>
         <div class="choices">
-          <label class="choice"><input type="checkbox" name="thanks" value="Shovel their driveway"><span>Shovel their driveway</span></label>
-          <label class="choice"><input type="checkbox" name="thanks" value="Cook them dinner"><span>Cook them dinner</span></label>
-          <label class="choice"><input type="checkbox" name="thanks" value="Mow their lawn"><span>Mow their lawn</span></label>
-          <label class="choice"><input type="checkbox" name="thanks" value="Pet-sit for free"><span>Pet-sit for free</span></label>
-          <label class="choice"><input type="checkbox" name="thanks" value="Buy them a drink"><span>Buy them a drink</span></label>
-          <label class="choice"><input type="checkbox" name="thanks" value="Brag about them at the block party"><span>Brag about them at the block party</span></label>
+          <label class="choice"><input type="checkbox" name="services" value="cookies"><span>Fresh-baked cookies</span></label>
+          <label class="choice"><input type="checkbox" name="services" value="coffee"><span>Coffee bar</span></label>
+          <label class="choice"><input type="checkbox" name="services" value="drive-thru"><span>Drive-thru window</span></label>
+          <label class="choice"><input type="checkbox" name="services" value="loyalty"><span>Loyalty punch card</span></label>
+          <label class="choice"><input type="checkbox" name="services" value="hours"><span>Extended holiday hours</span></label>
+          <label class="choice"><input type="checkbox" name="services" value="samples"><span>Free samples</span></label>
         </div>
       </fieldset>
 
       <div class="q">
-        <label class="qlabel" for="comments">Anything else you'd like to share?
-          <span class="hint">Compliments, product requests, or a heartfelt apology about the bags.</span></label>
+        <label class="qlabel" for="comments">Is there anything we could do to improve your next visit?</label>
         <textarea id="comments" name="comments" placeholder="Type your comments here&hellip;"></textarea>
       </div>
-
-      <fieldset class="q">
-        <legend>May we contact you about future grocery runs?</legend>
-        <div class="choices">
-          <label class="choice"><input type="radio" name="contact" value="yes"><span>Yes, please!</span></label>
-          <label class="choice"><input type="radio" name="contact" value="text"><span>Just text me when you're leaving</span></label>
-        </div>
-      </fieldset>
 
       <div class="nav">
         <button type="button" class="btn-ghost" data-back>&larr; Back</button>
@@ -457,21 +527,21 @@
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0b6b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
       </div>
       <h1>Thank you, <span id="r-name"></span>!</h1>
-      <p class="lead">Your feedback has been received. Here's your personalized savings summary.</p>
+      <p class="lead">Your feedback has been received. Here's your store report card.</p>
 
-      <div class="receipt" aria-label="Savings summary">
-        <div class="center">CARLISLE COMMISSARY &middot; NEIGHBOR COPY</div>
+      <div class="receipt" aria-label="Store report card">
+        <div class="center">CARLISLE COMMISSARY &middot; REPORT CARD</div>
         <div class="center" id="r-ref"></div>
-        <div><span>Groceries received</span><span id="r-freq"></span></div>
-        <div><span>Reported savings</span><span id="r-savings"></span></div>
-        <div><span>Bags outstanding</span><span id="r-bags"></span></div>
-        <div><span>Gratitude level</span><span id="r-grat"></span></div>
-        <div class="total"><span>AMOUNT DUE IN &#127831;</span><span id="r-chickens"></span></div>
+        <div><span>Ease of access</span><span class="st" id="r-access"></span></div>
+        <div><span>Freshness</span><span class="st" id="r-fresh"></span></div>
+        <div><span>Cleanliness</span><span class="st" id="r-clean"></span></div>
+        <div><span>Customer service</span><span class="st" id="r-staff"></span></div>
+        <div class="total"><span>OVERALL</span><span id="r-overall"></span></div>
       </div>
 
       <p class="verdict" id="r-verdict"></p>
-      <p class="joke">&#127881; Gotcha! This isn't a real commissary survey, nothing was sent anywhere, and nobody is in trouble.
-        Your friendly neighbor just wanted a laugh. Happy holidays!</p>
+      <p class="joke">&#127881; Thanks for playing along! This isn't a real commissary survey and nothing was sent anywhere.
+        It's just a little holiday fun from your neighbors. We're always happy to help!</p>
     </section>
   </form>
 </main>
@@ -501,8 +571,8 @@
       ? steps[current].dataset.label
       : `Step ${current} of ${last - 1}: ${steps[current].dataset.label}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    const focusable = steps[current].querySelector('h1, h2');
-    if (focusable) { focusable.tabIndex = -1; focusable.focus({ preventScroll: true }); }
+    const heading = steps[current].querySelector('h1, h2');
+    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
   }
 
   function isAnswered(q) {
@@ -537,39 +607,52 @@
     if (e.target.matches('[data-back]')) show(current - 1);
   });
 
+  // Average of the given numeric fields, ignoring unanswered ones.
+  function avg(d, names) {
+    const vals = names.map(n => Number(d.get(n))).filter(v => v > 0);
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+  }
+
+  function stars(score) {
+    if (!score) return 'Not rated';
+    const n = Math.round(score);
+    return '\u2605'.repeat(n) + '\u2606'.repeat(5 - n);
+  }
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!validate(steps[current])) return;
 
     const d = new FormData(form);
     const name = (d.get('name') || 'neighbor').trim().split(/\s+/)[0];
-    const savings = Math.max(0, Number(d.get('savings')) || 0);
-    const gratitude = Number(d.get('gratitude')) || 1;
+    const access = avg(d, ['find', 'parking', 'entry', 'hours', 'ease']);
+    const fresh = avg(d, ['fresh', 'cold', 'warm', 'selection']);
+    const clean = Number(d.get('clean')) || 0;
+    const staff = avg(d, ['staff', 'accuracy']);
+    const overall = avg(d, ['find', 'parking', 'entry', 'hours', 'ease', 'fresh', 'cold', 'warm', 'selection', 'clean', 'staff', 'accuracy']);
     const nps = Number(d.get('nps'));
-    const thanks = d.getAll('thanks');
-    const bags = d.get('bags');
-    const chickens = Math.max(1, Math.round(savings / 4.99));
-    const gratLabels = ['', 'Meh', 'Thankful', 'Very thankful', 'Deeply moved', 'Legendary'];
+    const services = d.getAll('services');
 
     document.getElementById('r-name').textContent = name;
-    document.getElementById('r-ref').textContent = 'REF #' + (Math.floor(Math.random() * 9e8) + 1e8);
-    const freqShort = ['', 'Once', 'Monthly', 'Weekly', 'Constantly', 'On standing order', 'Glovebox list'];
-    document.getElementById('r-freq').textContent = freqShort[form.freq.selectedIndex] || 'Yes';
-    document.getElementById('r-savings').textContent = '$' + savings.toLocaleString('en-US');
-    document.getElementById('r-bags').textContent = bags === 'all' ? '0' : bags === 'some' ? 'A few' : bags === 'mine' ? 'ALL' : 'Unknown';
-    document.getElementById('r-grat').textContent = gratLabels[gratitude];
-    document.getElementById('r-chickens').textContent = chickens.toLocaleString('en-US') + (chickens === 1 ? ' chicken' : ' chickens');
+    document.getElementById('r-ref').textContent = 'SURVEY #' + (Math.floor(Math.random() * 9e8) + 1e8);
+    document.getElementById('r-access').textContent = stars(access);
+    document.getElementById('r-fresh').textContent = stars(fresh);
+    document.getElementById('r-clean').textContent = stars(clean);
+    document.getElementById('r-staff').textContent = stars(staff);
+    document.getElementById('r-overall').textContent = overall ? overall.toFixed(1) + ' / 5' : 'Not rated';
 
     let verdict;
-    if (gratitude >= 4 && thanks.length >= 2) {
-      verdict = `Outstanding! You've been upgraded to Gold Neighbor status. Your offer to "${thanks[0].toLowerCase()}" has been noted and will be lovingly enforced.`;
-    } else if (thanks.length) {
-      verdict = `Great news: your shopper has been notified that you'd like to "${thanks[0].toLowerCase()}." They'll be in touch.`;
+    if (overall >= 4.5) {
+      verdict = 'Wow, thank you! Management is thrilled and may be framing this on the fridge.';
+    } else if (overall >= 3.5) {
+      verdict = 'Thank you! We\'re glad you had a great visit and hope to see you again soon.';
     } else {
-      verdict = `We noticed you didn't pick a way to say thanks. No worries, your shopper will suggest one. Probably the driveway.`;
+      verdict = 'Thank you for the honest feedback! Management is already vacuuming.';
     }
-    if (bags === 'mine') verdict += ' Also, please return the bags.';
-    if (nps >= 9) verdict += ' Thanks for the glowing recommendation, but please don\'t tell anyone else.';
+    if (clean >= 5) verdict += ' We\'ll let the cleaning crew know they nailed it.';
+    if (services.includes('cookies')) verdict += ' Fresh-baked cookies have been added to the suggestion box.';
+    if (services.includes('drive-thru')) verdict += ' A drive-thru window is under review by the HOA.';
+    if (nps >= 9) verdict += ' Thanks for spreading the word!';
 
     document.getElementById('r-verdict').textContent = verdict;
     show(last);
