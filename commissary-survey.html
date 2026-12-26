@@ -4,440 +4,575 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Form NCPR-1138 | Neighbor Commissary Patronage Assessment</title>
+<title>Commissary Customer Experience Survey</title>
 <style>
   :root {
-    --navy: #112e51;
-    --navy-2: #205493;
-    --red: #b31b1b;
-    --gold: #c9a227;
-    --ink: #1b1b1b;
-    --muted: #5b616b;
-    --line: #aeb0b5;
-    --paper: #ffffff;
-    --bg: #f1f1f1;
+    --brand: #0b6b3a;
+    --brand-dark: #08512c;
+    --brand-light: #e7f4ec;
+    --accent: #d62e2e;
+    --ink: #1f2933;
+    --muted: #616e7c;
+    --line: #d9e2ec;
+    --bg: #f5f7f6;
+    --star: #f5a623;
     --focus: #2491ff;
+    --radius: 12px;
   }
   * { box-sizing: border-box; }
   html { color-scheme: light; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.5 "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-  .banner {
-    background: #f0f0f0;
-    border-bottom: 1px solid #dfe1e2;
-    font-size: 12px;
-    padding: 4px 16px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .flag {
-    width: 16px; height: 11px; flex: none;
-    background:
-      linear-gradient(var(--navy) 0 0) 0 0 / 7px 6px no-repeat,
-      repeating-linear-gradient(#b31b1b 0 1px, #fff 1px 2px);
-    box-shadow: 0 0 0 1px #ccc;
-  }
-  header.agency {
-    background: var(--navy);
-    color: #fff;
-    border-bottom: 4px solid var(--gold);
-  }
-  .agency-inner {
-    max-width: 960px; margin: 0 auto; padding: 18px 16px;
-    display: flex; align-items: center; gap: 16px;
-  }
-  .seal { width: 76px; height: 76px; flex: none; }
-  .agency h1 { margin: 0; font: 700 20px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .3px; }
-  .agency p { margin: 2px 0 0; font-size: 13px; opacity: .85; text-transform: uppercase; letter-spacing: 1px; }
-
-  main { max-width: 960px; margin: 24px auto 48px; padding: 0 16px; }
-  .form {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    box-shadow: 0 1px 3px rgba(0,0,0,.08);
-  }
-  .form-head {
-    display: grid; grid-template-columns: 1fr auto;
-    border-bottom: 2px solid var(--ink);
-  }
-  .form-head .title { padding: 16px 20px; border-right: 1px solid var(--ink); }
-  .form-head .title h2 { margin: 0; font: 700 22px/1.2 Georgia, serif; text-transform: uppercase; }
-  .form-head .title div { font-size: 13px; color: var(--muted); }
-  .form-head .meta { padding: 10px 16px; font-size: 12px; min-width: 220px; }
-  .form-head .meta b { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); }
-  .form-head .meta span { display: block; margin-bottom: 6px; font-family: "Courier New", monospace; }
-
-  .notice {
-    margin: 0; padding: 12px 20px; font-size: 12.5px;
-    border-bottom: 1px solid var(--line); background: #fafafa;
-  }
-  .notice strong { text-transform: uppercase; }
-  .alert {
-    margin: 16px 20px 0; padding: 12px 16px;
-    border-left: 6px solid var(--gold); background: #faf3d1; font-size: 14px;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 
-  fieldset { border: 0; margin: 0; padding: 0; }
-  section.part { border-top: 1px solid var(--ink); margin-top: 20px; }
-  section.part:first-of-type { margin-top: 16px; }
-  .part-title {
-    background: var(--ink); color: #fff; margin: 0;
-    padding: 6px 20px; font-size: 13px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 1px;
+  /* Header */
+  .topbar { background: var(--brand); color: #fff; }
+  .topbar-inner {
+    max-width: 760px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
   }
-  .q { padding: 14px 20px; border-bottom: 1px solid #dfe1e2; }
-  .q:last-child { border-bottom: 0; }
-  .q > label, .q > legend {
-    display: block; font-weight: 600; margin-bottom: 6px; padding: 0;
+  .logo {
+    width: 42px; height: 42px; border-radius: 10px; background: #fff;
+    display: grid; place-items: center; flex: none;
   }
-  .num { font-family: "Courier New", monospace; color: var(--muted); margin-right: 6px; }
-  .hint { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
-  .req { color: var(--red); }
-  input[type=text], input[type=number], input[type=date], select, textarea {
-    font: inherit; width: 100%; max-width: 460px;
-    padding: 8px 10px; border: 1px solid #565c65; border-radius: 0; background: #fff;
-  }
-  textarea { max-width: 100%; min-height: 90px; resize: vertical; }
-  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
-    outline: 3px solid var(--focus); outline-offset: 0;
-  }
-  .opts { display: grid; gap: 6px; }
-  .opts.cols { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-  .opts label { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; cursor: pointer; }
-  .opts input { margin-top: 4px; accent-color: var(--navy-2); }
-  .scale { display: flex; flex-wrap: wrap; gap: 0; }
-  .scale label {
-    flex: 1 1 90px; text-align: center; border: 1px solid var(--line); margin: 0 -1px -1px 0;
-    padding: 8px 4px; font-size: 13px; cursor: pointer; display: block;
-  }
-  .scale input { display: block; margin: 0 auto 4px; accent-color: var(--navy-2); }
+  .brand-name { font-weight: 800; font-size: 18px; line-height: 1.1; letter-spacing: -.2px; }
+  .brand-sub { font-size: 13px; opacity: .85; }
+  .lang { margin-left: auto; font-size: 13px; opacity: .85; }
 
-  .cert { padding: 16px 20px; font-size: 14px; }
-  .sig-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 12px; }
-  .sig-row input { max-width: none; font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 22px; }
-  .sig-row input[type=date] { font-family: inherit; font-size: 16px; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; padding: 16px 20px 24px; }
+  /* Progress */
+  .progress-wrap { background: #fff; border-bottom: 1px solid var(--line); }
+  .progress-inner { max-width: 760px; margin: 0 auto; padding: 12px 20px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .progress { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .progress > div { height: 100%; width: 0; background: var(--brand); border-radius: 99px; transition: width .35s ease; }
+
+  main { max-width: 760px; margin: 24px auto 40px; padding: 0 16px; }
+  .card {
+    background: #fff; border-radius: var(--radius); border: 1px solid var(--line);
+    box-shadow: 0 4px 16px rgba(16, 42, 67, .06); padding: 28px;
+  }
+  .step { display: none; }
+  .step.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.3px; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+
+  .hero { text-align: center; padding: 8px 0 4px; }
+  .hero .badge {
+    display: inline-block; background: var(--brand-light); color: var(--brand-dark);
+    font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 99px; margin-bottom: 14px;
+  }
+  .hero ul { text-align: left; display: inline-block; color: var(--muted); margin: 8px 0 20px; padding-left: 20px; }
+  .reward {
+    display: flex; gap: 12px; align-items: center; background: #fff8e6; border: 1px solid #f7dc9c;
+    border-radius: 10px; padding: 12px 16px; text-align: left; margin: 0 auto 8px; max-width: 520px; font-size: 14px;
+  }
+  .reward span:first-child { font-size: 28px; }
+
+  .q { margin: 0 0 26px; border: 0; padding: 0; min-width: 0; }
+  .q:last-child { margin-bottom: 8px; }
+  .q > legend, .q > label.qlabel { font-weight: 650; display: block; margin-bottom: 10px; padding: 0; }
+  .hint { display: block; font-weight: 400; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .req { color: var(--accent); }
+
+  input[type=text], input[type=number], select, textarea {
+    font: inherit; width: 100%; padding: 12px 14px; border: 1.5px solid var(--line);
+    border-radius: 10px; background: #fff; transition: border-color .15s;
+  }
+  input:hover, select:hover, textarea:hover { border-color: #b8c4ce; }
+  textarea { min-height: 110px; resize: vertical; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
+  .money { position: relative; max-width: 240px; }
+  .money::before { content: "$"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .money input { padding-left: 28px; }
+
+  /* Choice tiles */
+  .choices { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .choices.one { grid-template-columns: 1fr; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choice span {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--line);
+    border-radius: 10px; cursor: pointer; transition: all .15s; height: 100%;
+  }
+  .choice span::before {
+    content: ""; width: 18px; height: 18px; flex: none; border: 2px solid #9aa5b1; border-radius: 50%; background: #fff;
+  }
+  .choice input[type=checkbox] + span::before { border-radius: 5px; }
+  .choice:hover span { border-color: #9fd0b3; }
+  .choice input:checked + span { border-color: var(--brand); background: var(--brand-light); }
+  .choice input:checked + span::before {
+    border-color: var(--brand); background: var(--brand);
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+  .choice input[type=checkbox]:checked + span::before {
+    box-shadow: none;
+    background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;
+  }
+  .choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* Stars */
+  .rating-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef2f5; flex-wrap: wrap; }
+  .rating-row:last-child { border-bottom: 0; }
+  .rating-row .rl { font-size: 15px; }
+  .stars { display: inline-flex; flex-direction: row-reverse; border: 0; padding: 0; margin: 0; }
+  .stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .stars label { font-size: 30px; line-height: 1; color: #d3dae0; cursor: pointer; padding: 0 2px; transition: color .1s, transform .1s; }
+  .stars label:hover, .stars label:hover ~ label, .stars input:checked ~ label { color: var(--star); }
+  .stars label:hover { transform: scale(1.12); }
+  .stars input:focus-visible + label { outline: 3px solid var(--focus); border-radius: 4px; }
+
+  /* NPS */
+  .nps { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; }
+  .nps label { position: relative; }
+  .nps input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .nps span {
+    display: grid; place-items: center; height: 44px; border: 1.5px solid var(--line); border-radius: 8px;
+    font-weight: 600; cursor: pointer; transition: all .15s;
+  }
+  .nps label:hover span { border-color: var(--brand); }
+  .nps input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .nps input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .nps-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  /* Faces */
+  .faces { display: flex; gap: 10px; flex-wrap: wrap; }
+  .faces label { position: relative; flex: 1 1 90px; }
+  .faces input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .faces span {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px;
+    border: 1.5px solid var(--line); border-radius: 10px; font-size: 13px; color: var(--muted); cursor: pointer;
+    text-align: center; transition: all .15s;
+  }
+  .faces span b { font-size: 30px; line-height: 1; filter: grayscale(.6); transition: filter .15s, transform .15s; }
+  .faces label:hover b { filter: none; transform: scale(1.1); }
+  .faces input:checked + span { border-color: var(--brand); background: var(--brand-light); color: var(--brand-dark); font-weight: 600; }
+  .faces input:checked + span b { filter: none; }
+  .faces input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .error { display: none; color: var(--accent); font-size: 14px; margin-top: 8px; }
+  .q.invalid .error { display: block; }
+  .q.invalid input[type=text], .q.invalid input[type=number], .q.invalid select { border-color: var(--accent); }
+
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
   button {
-    font: 700 16px/1 inherit; font-family: inherit; padding: 12px 22px; cursor: pointer; border-radius: 4px;
+    font: inherit; font-weight: 700; padding: 12px 26px; border-radius: 99px; cursor: pointer; transition: background .15s;
   }
-  .btn-primary { background: var(--navy-2); color: #fff; border: 0; }
-  .btn-primary:hover { background: var(--navy); }
-  .btn-secondary { background: #fff; color: var(--navy-2); border: 2px solid var(--navy-2); }
+  .btn-primary { background: var(--brand); border: 0; color: #fff; margin-left: auto; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-ghost { background: transparent; border: 1.5px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover { background: #f0f4f8; }
 
-  .form-foot {
-    border-top: 2px solid var(--ink); display: flex; justify-content: space-between;
-    padding: 6px 20px; font-size: 11px; font-family: "Courier New", monospace; color: var(--muted);
+  /* Thank you */
+  .done { text-align: center; }
+  .check {
+    width: 72px; height: 72px; border-radius: 50%; background: var(--brand-light); display: grid; place-items: center;
+    margin: 0 auto 16px;
   }
+  .receipt {
+    text-align: left; max-width: 440px; margin: 20px auto; padding: 18px 20px; background: #fafafa;
+    border: 1px dashed #b8c4ce; border-radius: 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px;
+  }
+  .receipt div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+  .receipt .total { border-top: 1px dashed #b8c4ce; margin-top: 8px; padding-top: 8px; font-weight: 700; }
+  .receipt .center { justify-content: center; color: var(--muted); }
+  .verdict { font-size: 17px; max-width: 520px; margin: 0 auto 12px; }
+  .joke { color: var(--muted); font-size: 14px; max-width: 520px; margin: 18px auto 0; padding-top: 16px; border-top: 1px solid var(--line); }
 
-  dialog {
-    max-width: 560px; width: calc(100% - 32px); padding: 0; border: 1px solid var(--ink);
-    box-shadow: 0 10px 40px rgba(0,0,0,.35);
-  }
-  dialog::backdrop { background: rgba(17, 46, 81, .6); }
-  .dlg-head { background: var(--navy); color: #fff; padding: 12px 20px; font-weight: 700; border-bottom: 4px solid var(--gold); }
-  .dlg-body { padding: 20px; }
-  .case { font-family: "Courier New", monospace; font-size: 20px; background: #f0f0f0; padding: 8px 12px; display: inline-block; letter-spacing: 1px; }
-  .stamp {
-    display: inline-block; margin: 12px 0; padding: 6px 14px; border: 4px double var(--red);
-    color: var(--red); font: 900 22px/1 "Courier New", monospace; text-transform: uppercase;
-    transform: rotate(-6deg); opacity: .85;
-  }
-  .reveal { font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 12px; }
+  footer { max-width: 760px; margin: 0 auto 32px; padding: 0 20px; text-align: center; font-size: 12px; color: var(--muted); }
+  footer a { color: inherit; }
 
-  footer.site { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 32px; }
-
-  @media (max-width: 640px) {
-    .form-head { grid-template-columns: 1fr; }
-    .form-head .title { border-right: 0; border-bottom: 1px solid var(--ink); }
-    .sig-row { grid-template-columns: 1fr; }
-    .seal { width: 56px; height: 56px; }
+  @media (max-width: 560px) {
+    .card { padding: 20px; }
+    .nps { grid-template-columns: repeat(6, 1fr); }
+    .lang { display: none; }
+    h1 { font-size: 22px; }
   }
-  @media print {
-    body { background: #fff; }
-    .banner, .actions, footer.site { display: none; }
-    main { margin: 0; }
-    .form { box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
 
-<div class="banner"><span class="flag" aria-hidden="true"></span> An official-looking website of the Neighborhood Commissary Patronage Review Board</div>
-
-<header class="agency">
-  <div class="agency-inner">
-    <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="Seal of the Neighborhood Commissary Patronage Review Board">
-      <defs>
-        <path id="ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/>
-      </defs>
-      <circle cx="50" cy="50" r="49" fill="#c9a227"/>
-      <circle cx="50" cy="50" r="46" fill="#112e51"/>
-      <circle cx="50" cy="50" r="30" fill="#fff" stroke="#c9a227" stroke-width="2"/>
-      <text font-size="7.2" font-weight="700" fill="#fff" letter-spacing="1.1" font-family="Georgia, serif">
-        <textPath href="#ring">NEIGHBORHOOD COMMISSARY • PATRONAGE REVIEW BOARD •</textPath>
-      </text>
-      <!-- shopping cart -->
-      <g fill="none" stroke="#112e51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M32 38h6l5 18h17l5-12H40"/>
-      </g>
-      <circle cx="45" cy="62" r="2.8" fill="#112e51"/>
-      <circle cx="58" cy="62" r="2.8" fill="#112e51"/>
-      <!-- rotisserie chicken-ish star -->
-      <path d="M50 29l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#b31b1b"/>
-      <text x="50" y="74" text-anchor="middle" font-size="6" font-weight="700" fill="#112e51" font-family="Georgia, serif">EST. 2026</text>
-    </svg>
-    <div>
-      <h1>Neighborhood Commissary Patronage Review Board</h1>
-      <p>Carlisle Barracks Area Field Office &middot; Grocery Compliance Division</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b6b3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/>
+        <circle cx="9.5" cy="19" r="1.6" fill="#0b6b3a"/>
+        <circle cx="17" cy="19" r="1.6" fill="#0b6b3a"/>
+      </svg>
     </div>
+    <div>
+      <div class="brand-name">Commissary Customer Experience</div>
+      <div class="brand-sub">Carlisle Barracks &middot; Neighbor Shopper Program</div>
+    </div>
+    <div class="lang">English &#9662;</div>
   </div>
 </header>
 
+<div class="progress-wrap" aria-hidden="true">
+  <div class="progress-inner">
+    <div class="progress-label"><span id="step-label">Welcome</span><span id="pct">0% complete</span></div>
+    <div class="progress"><div id="bar"></div></div>
+  </div>
+</div>
+
 <main>
-  <form class="form" id="survey" novalidate>
-    <div class="form-head">
-      <div class="title">
-        <h2>Neighbor Commissary Patronage Assessment</h2>
-        <div>Annual Self-Reporting Questionnaire for Indirect Beneficiaries of Commissary Groceries</div>
-      </div>
-      <div class="meta">
-        <b>Form No.</b><span>NCPR-1138 (Rev. 12/2026)</span>
-        <b>Control No.</b><span>0451-RTSC-CHKN</span>
-        <b>Expires</b><span>When the chicken runs out</span>
-      </div>
-    </div>
+  <form class="card" id="survey" novalidate>
 
-    <p class="notice">
-      <strong>Privacy Act Statement.</strong> Authority: 5 Neighborly Code &sect;12(b), &ldquo;Sharing Is Caring.&rdquo;
-      Purpose: To assess the scope, frequency and deliciousness of commissary-sourced groceries received by persons residing
-      on our street. Routine Uses: Information may be shared with the household that has been doing all the driving.
-      Disclosure: Voluntary; however, failure to respond may result in a reduction of future rotisserie chicken allocations.
-    </p>
-    <p class="notice">
-      <strong>Paperwork Reduction Act Notice.</strong> Public reporting burden for this collection is estimated to average
-      4 minutes per response, or 11 minutes if you stop to look in the fridge. Send comments regarding this burden estimate
-      to the person standing in your driveway.
-    </p>
-
-    <div class="alert" role="note">
-      <strong>NOTICE:</strong> Records indicate your household has received one (1) or more grocery items originating from
-      the Carlisle Barracks Commissary. Please complete all sections. Fields marked <span class="req">*</span> are required.
-    </div>
-
-    <!-- PART I -->
-    <section class="part">
-      <h3 class="part-title">Part I &mdash; Respondent Identification</h3>
-      <div class="q">
-        <label for="name"><span class="num">1.</span>Full Name of Head of Grocery-Receiving Household <span class="req">*</span></label>
-        <input type="text" id="name" name="name" autocomplete="off" required>
-      </div>
-      <div class="q">
-        <label for="address"><span class="num">2.</span>House Number (approximate is fine, we know where you live)</label>
-        <input type="text" id="address" name="address" autocomplete="off">
-      </div>
-      <fieldset class="q">
-        <legend><span class="num">3.</span>Relationship to Sponsor (the neighbor with the ID card) <span class="req">*</span></legend>
-        <div class="opts cols">
-          <label><input type="radio" name="relationship" value="adjacent" required> Adjacent neighbor</label>
-          <label><input type="radio" name="relationship" value="across"> Across-the-street neighbor</label>
-          <label><input type="radio" name="relationship" value="two-down"> Two-houses-down neighbor</label>
-          <label><input type="radio" name="relationship" value="cul-de-sac"> Cul-de-sac associate</label>
-          <label><input type="radio" name="relationship" value="friend"> Friend (self-declared)</label>
-          <label><input type="radio" name="relationship" value="unknown"> &ldquo;Who?&rdquo;</label>
+    <!-- STEP 0: Welcome -->
+    <section class="step active" data-label="Welcome">
+      <div class="hero">
+        <span class="badge">&#128722; Neighbor Shopper Survey</span>
+        <h1>How was your commissary experience?</h1>
+        <p class="lead">Our records show you recently enjoyed groceries from the Carlisle Barracks Commissary, delivered by a
+          generous neighbor. We'd love your feedback!</p>
+        <ul>
+          <li>Takes about 3 minutes</li>
+          <li>Your answers help us improve neighborly grocery runs</li>
+          <li>Rotisserie chicken counts are estimates only</li>
+        </ul>
+        <div class="reward">
+          <span aria-hidden="true">&#127831;</span>
+          <span><strong>Complete the survey</strong> for a chance to remain on the grocery run list in 2027!</span>
         </div>
-      </fieldset>
+      </div>
+      <div class="nav"><button type="button" class="btn-primary" data-next>Start survey &rarr;</button></div>
     </section>
 
-    <!-- PART II -->
-    <section class="part">
-      <h3 class="part-title">Part II &mdash; Patronage Activity</h3>
-      <div class="q">
-        <label for="freq"><span class="num">4.</span>Frequency of Commissary Grocery Receipt <span class="req">*</span></label>
-        <select id="freq" name="freq" required>
-          <option value="">&mdash; Select &mdash;</option>
-          <option>Once (honestly, just once)</option>
-          <option>Monthly</option>
+    <!-- STEP 1: About you -->
+    <section class="step" data-label="About you">
+      <h2>About you</h2>
+      <p class="lead">Tell us a little about yourself.</p>
+
+      <div class="q" data-required>
+        <label class="qlabel" for="name">First and last name <span class="req">*</span></label>
+        <input type="text" id="name" name="name" autocomplete="off">
+        <div class="error">Please tell us your name so we can thank you properly.</div>
+      </div>
+
+      <fieldset class="q" data-required>
+        <legend>How do you know the shopper who brings you commissary groceries? <span class="req">*</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="relationship" value="next door"><span>Next-door neighbor</span></label>
+          <label class="choice"><input type="radio" name="relationship" value="across the street"><span>Across the street</span></label>
+          <label class="choice"><input type="radio" name="relationship" value="down the block"><span>Down the block</span></label>
+          <label class="choice"><input type="radio" name="relationship" value="cul-de-sac"><span>Fellow cul-de-sac resident</span></label>
+          <label class="choice"><input type="radio" name="relationship" value="friend"><span>Friend (self-declared)</span></label>
+          <label class="choice"><input type="radio" name="relationship" value="unknown"><span>Honestly, not sure</span></label>
+        </div>
+        <div class="error">Please make a selection.</div>
+      </fieldset>
+
+      <div class="q" data-required>
+        <label class="qlabel" for="freq">How often do you receive commissary groceries? <span class="req">*</span></label>
+        <select id="freq" name="freq">
+          <option value="">Choose one&hellip;</option>
+          <option>Just once (really, just once)</option>
+          <option>About once a month</option>
           <option>Weekly</option>
-          <option>Every time the sponsor's car pulls in</option>
+          <option>Every time their car pulls in</option>
           <option>I have a standing order</option>
-          <option>I have a laminated list in their glovebox</option>
+          <option>I keep a list in their glovebox</option>
         </select>
+        <div class="error">Please choose how often.</div>
       </div>
+
+      <div class="nav">
+        <button type="button" class="btn-ghost" data-back>&larr; Back</button>
+        <button type="button" class="btn-primary" data-next>Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Your shopping -->
+    <section class="step" data-label="Your groceries">
+      <h2>Your groceries</h2>
+      <p class="lead">Help us understand what's been showing up at your door.</p>
+
       <fieldset class="q">
-        <legend><span class="num">5.</span>Items Received (check all that apply)</legend>
-        <div class="opts cols">
-          <label><input type="checkbox" name="items" value="chicken"> Rotisserie chicken</label>
-          <label><input type="checkbox" name="items" value="steak"> Steaks (the good ones)</label>
-          <label><input type="checkbox" name="items" value="bulk"> Bulk paper products</label>
-          <label><input type="checkbox" name="items" value="snacks"> Snacks &ldquo;for the kids&rdquo;</label>
-          <label><input type="checkbox" name="items" value="coffee"> Coffee, quantity: concerning</label>
-          <label><input type="checkbox" name="items" value="produce"> Produce</label>
-          <label><input type="checkbox" name="items" value="cake"> Sheet cake for an unrelated event</label>
-          <label><input type="checkbox" name="items" value="unsure"> Unsure; it just appears</label>
+        <legend>Which items have you received? <span class="hint">Select all that apply.</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="items" value="chicken"><span>Rotisserie chicken</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="steak"><span>Steaks (the good ones)</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="paper"><span>Bulk paper towels</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="snacks"><span>Snacks &ldquo;for the kids&rdquo;</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="coffee"><span>Coffee (a concerning amount)</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="produce"><span>Fresh produce</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="cake"><span>Bakery sheet cake</span></label>
+          <label class="choice"><input type="checkbox" name="items" value="mystery"><span>Not sure, it just appears</span></label>
         </div>
       </fieldset>
+
+      <div class="q" data-required>
+        <label class="qlabel" for="savings">About how much have you saved compared to the regular grocery store? <span class="req">*</span>
+          <span class="hint">Feel free to round up. We did.</span></label>
+        <div class="money"><input type="number" id="savings" name="savings" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+        <div class="error">Please enter an amount (a guess is fine).</div>
+      </div>
+
+      <fieldset class="q">
+        <legend>How do you usually pay your shopper back?</legend>
+        <div class="choices one">
+          <label class="choice"><input type="radio" name="pay" value="cash"><span>Promptly, in full</span></label>
+          <label class="choice"><input type="radio" name="pay" value="venmo"><span>&ldquo;I'll Venmo you&rdquo;</span></label>
+          <label class="choice"><input type="radio" name="pay" value="cookies"><span>Baked goods</span></label>
+          <label class="choice"><input type="radio" name="pay" value="vibes"><span>Good vibes and a friendly wave</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>Have you returned the reusable grocery bags?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="bags" value="all"><span>Yes, all of them</span></label>
+          <label class="choice"><input type="radio" name="bags" value="some"><span>Some of them</span></label>
+          <label class="choice"><input type="radio" name="bags" value="mine"><span>They're my bags now</span></label>
+        </div>
+      </fieldset>
+
+      <div class="nav">
+        <button type="button" class="btn-ghost" data-back>&larr; Back</button>
+        <button type="button" class="btn-primary" data-next>Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Ratings -->
+    <section class="step" data-label="Rate your experience">
+      <h2>Rate your experience</h2>
+      <p class="lead">Please rate the following parts of your neighbor-assisted commissary experience.</p>
+
+      <fieldset class="q">
+        <legend>Overall satisfaction</legend>
+        <div class="rating-row"><span class="rl">Freshness of groceries</span>
+          <span class="stars" role="radiogroup" aria-label="Freshness of groceries">
+            <input type="radio" id="f5" name="fresh" value="5"><label for="f5" title="5 stars">&#9733;</label>
+            <input type="radio" id="f4" name="fresh" value="4"><label for="f4" title="4 stars">&#9733;</label>
+            <input type="radio" id="f3" name="fresh" value="3"><label for="f3" title="3 stars">&#9733;</label>
+            <input type="radio" id="f2" name="fresh" value="2"><label for="f2" title="2 stars">&#9733;</label>
+            <input type="radio" id="f1" name="fresh" value="1"><label for="f1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+        <div class="rating-row"><span class="rl">Delivery speed (driveway to door)</span>
+          <span class="stars" role="radiogroup" aria-label="Delivery speed">
+            <input type="radio" id="d5" name="speed" value="5"><label for="d5" title="5 stars">&#9733;</label>
+            <input type="radio" id="d4" name="speed" value="4"><label for="d4" title="4 stars">&#9733;</label>
+            <input type="radio" id="d3" name="speed" value="3"><label for="d3" title="3 stars">&#9733;</label>
+            <input type="radio" id="d2" name="speed" value="2"><label for="d2" title="2 stars">&#9733;</label>
+            <input type="radio" id="d1" name="speed" value="1"><label for="d1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+        <div class="rating-row"><span class="rl">Your shopper's patience with your list</span>
+          <span class="stars" role="radiogroup" aria-label="Shopper patience">
+            <input type="radio" id="p5" name="patience" value="5"><label for="p5" title="5 stars">&#9733;</label>
+            <input type="radio" id="p4" name="patience" value="4"><label for="p4" title="4 stars">&#9733;</label>
+            <input type="radio" id="p3" name="patience" value="3"><label for="p3" title="3 stars">&#9733;</label>
+            <input type="radio" id="p2" name="patience" value="2"><label for="p2" title="2 stars">&#9733;</label>
+            <input type="radio" id="p1" name="patience" value="1"><label for="p1" title="1 star">&#9733;</label>
+          </span>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-required>
+        <legend>How grateful are you to your shopper right now? <span class="req">*</span></legend>
+        <div class="faces">
+          <label><input type="radio" name="gratitude" value="1"><span><b>&#128528;</b>Meh</span></label>
+          <label><input type="radio" name="gratitude" value="2"><span><b>&#128578;</b>Thankful</span></label>
+          <label><input type="radio" name="gratitude" value="3"><span><b>&#128522;</b>Very thankful</span></label>
+          <label><input type="radio" name="gratitude" value="4"><span><b>&#129392;</b>Deeply moved</span></label>
+          <label><input type="radio" name="gratitude" value="5"><span><b>&#128557;</b>Would name a child after them</span></label>
+        </div>
+        <div class="error">Please pick the face that fits.</div>
+      </fieldset>
+
+      <fieldset class="q" data-required>
+        <legend>How likely are you to recommend your neighbor's grocery runs to a friend? <span class="req">*</span></legend>
+        <div class="nps">
+          <label><input type="radio" name="nps" value="0"><span>0</span></label>
+          <label><input type="radio" name="nps" value="1"><span>1</span></label>
+          <label><input type="radio" name="nps" value="2"><span>2</span></label>
+          <label><input type="radio" name="nps" value="3"><span>3</span></label>
+          <label><input type="radio" name="nps" value="4"><span>4</span></label>
+          <label><input type="radio" name="nps" value="5"><span>5</span></label>
+          <label><input type="radio" name="nps" value="6"><span>6</span></label>
+          <label><input type="radio" name="nps" value="7"><span>7</span></label>
+          <label><input type="radio" name="nps" value="8"><span>8</span></label>
+          <label><input type="radio" name="nps" value="9"><span>9</span></label>
+          <label><input type="radio" name="nps" value="10"><span>10</span></label>
+        </div>
+        <div class="nps-ends"><span>Not likely</span><span>Extremely likely (please don't, they're busy)</span></div>
+        <div class="error">Please choose a number.</div>
+      </fieldset>
+
+      <div class="nav">
+        <button type="button" class="btn-ghost" data-back>&larr; Back</button>
+        <button type="button" class="btn-primary" data-next>Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: Wrap up -->
+    <section class="step" data-label="Almost done">
+      <h2>Almost done!</h2>
+      <p class="lead">A couple more questions and you're finished.</p>
+
+      <fieldset class="q">
+        <legend>How would you like to say thanks? <span class="hint">Select all that apply.</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="thanks" value="Shovel their driveway"><span>Shovel their driveway</span></label>
+          <label class="choice"><input type="checkbox" name="thanks" value="Cook them dinner"><span>Cook them dinner</span></label>
+          <label class="choice"><input type="checkbox" name="thanks" value="Mow their lawn"><span>Mow their lawn</span></label>
+          <label class="choice"><input type="checkbox" name="thanks" value="Pet-sit for free"><span>Pet-sit for free</span></label>
+          <label class="choice"><input type="checkbox" name="thanks" value="Buy them a drink"><span>Buy them a drink</span></label>
+          <label class="choice"><input type="checkbox" name="thanks" value="Brag about them at the block party"><span>Brag about them at the block party</span></label>
+        </div>
+      </fieldset>
+
       <div class="q">
-        <label for="savings"><span class="num">6.</span>Estimated Cumulative Savings to Date (USD) <span class="req">*</span>
-          <span class="hint">Round up. The Board already has.</span>
-        </label>
-        <input type="number" id="savings" name="savings" min="0" step="0.01" inputmode="decimal" required>
+        <label class="qlabel" for="comments">Anything else you'd like to share?
+          <span class="hint">Compliments, product requests, or a heartfelt apology about the bags.</span></label>
+        <textarea id="comments" name="comments" placeholder="Type your comments here&hellip;"></textarea>
       </div>
-      <fieldset class="q">
-        <legend><span class="num">7.</span>Have you ever reimbursed the sponsor in full and on time?</legend>
-        <div class="opts">
-          <label><input type="radio" name="reimburse" value="yes"> Yes</label>
-          <label><input type="radio" name="reimburse" value="venmo"> I said &ldquo;I'll Venmo you&rdquo;</label>
-          <label><input type="radio" name="reimburse" value="cookies"> Paid in baked goods (please describe in Remarks)</label>
-          <label><input type="radio" name="reimburse" value="no"> I decline to answer on the advice of counsel</label>
-        </div>
-      </fieldset>
-    </section>
 
-    <!-- PART III -->
-    <section class="part">
-      <h3 class="part-title">Part III &mdash; Gratitude Compliance</h3>
       <fieldset class="q">
-        <legend><span class="num">8.</span>Rate your current level of appreciation for the sponsor household <span class="req">*</span></legend>
-        <div class="scale">
-          <label><input type="radio" name="gratitude" value="1" required>1<br>Minimal</label>
-          <label><input type="radio" name="gratitude" value="2">2<br>Adequate</label>
-          <label><input type="radio" name="gratitude" value="3">3<br>Notable</label>
-          <label><input type="radio" name="gratitude" value="4">4<br>Profound</label>
-          <label><input type="radio" name="gratitude" value="5">5<br>Would name a child after them</label>
+        <legend>May we contact you about future grocery runs?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="contact" value="yes"><span>Yes, please!</span></label>
+          <label class="choice"><input type="radio" name="contact" value="text"><span>Just text me when you're leaving</span></label>
         </div>
       </fieldset>
-      <fieldset class="q">
-        <legend><span class="num">9.</span>Have you returned the reusable grocery bags?</legend>
-        <div class="opts">
-          <label><input type="radio" name="bags" value="yes"> Yes, all of them</label>
-          <label><input type="radio" name="bags" value="some"> Some of them</label>
-          <label><input type="radio" name="bags" value="mine"> They are my bags now</label>
-        </div>
-      </fieldset>
-      <fieldset class="q">
-        <legend><span class="num">10.</span>Proposed Restitution (check all that apply)</legend>
-        <div class="opts cols">
-          <label><input type="checkbox" name="restitution" value="snow"> Shovel their driveway</label>
-          <label><input type="checkbox" name="restitution" value="dinner"> Host a dinner (using said groceries)</label>
-          <label><input type="checkbox" name="restitution" value="mow"> Mow their lawn, once, with feeling</label>
-          <label><input type="checkbox" name="restitution" value="pets"> Watch their pets</label>
-          <label><input type="checkbox" name="restitution" value="beer"> Provide a beverage of their choosing</label>
-          <label><input type="checkbox" name="restitution" value="praise"> Speak highly of them at the block party</label>
-        </div>
-      </fieldset>
-      <div class="q">
-        <label for="remarks"><span class="num">11.</span>Remarks
-          <span class="hint">Use this space to explain any irregularities, express remorse, or request additional chicken.</span>
-        </label>
-        <textarea id="remarks" name="remarks"></textarea>
+
+      <div class="nav">
+        <button type="button" class="btn-ghost" data-back>&larr; Back</button>
+        <button type="submit" class="btn-primary">Submit survey</button>
       </div>
     </section>
 
-    <!-- PART IV -->
-    <section class="part">
-      <h3 class="part-title">Part IV &mdash; Certification</h3>
-      <div class="cert">
-        <label class="opts"><span><input type="checkbox" id="certify" name="certify" required>
-          <strong>I certify</strong> under penalty of mild neighborly side-eye that the information provided above is true,
-          complete and only slightly embellished, and that I will continue to wave enthusiastically when the sponsor drives by. <span class="req">*</span>
-        </span></label>
-        <div class="sig-row">
-          <div>
-            <label for="sig" class="hint">Signature of Respondent</label>
-            <input type="text" id="sig" name="sig" autocomplete="off" placeholder="Sign here">
-          </div>
-          <div>
-            <label for="date" class="hint">Date</label>
-            <input type="date" id="date" name="date">
-          </div>
-        </div>
+    <!-- STEP 5: Thank you -->
+    <section class="step done" data-label="Complete">
+      <div class="check" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0b6b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
       </div>
+      <h1>Thank you, <span id="r-name"></span>!</h1>
+      <p class="lead">Your feedback has been received. Here's your personalized savings summary.</p>
+
+      <div class="receipt" aria-label="Savings summary">
+        <div class="center">CARLISLE COMMISSARY &middot; NEIGHBOR COPY</div>
+        <div class="center" id="r-ref"></div>
+        <div><span>Groceries received</span><span id="r-freq"></span></div>
+        <div><span>Reported savings</span><span id="r-savings"></span></div>
+        <div><span>Bags outstanding</span><span id="r-bags"></span></div>
+        <div><span>Gratitude level</span><span id="r-grat"></span></div>
+        <div class="total"><span>AMOUNT DUE IN &#127831;</span><span id="r-chickens"></span></div>
+      </div>
+
+      <p class="verdict" id="r-verdict"></p>
+      <p class="joke">&#127881; Gotcha! This isn't a real commissary survey, nothing was sent anywhere, and nobody is in trouble.
+        Your friendly neighbor just wanted a laugh. Happy holidays!</p>
     </section>
-
-    <div class="actions">
-      <button type="submit" class="btn-primary">Submit Assessment</button>
-      <button type="reset" class="btn-secondary">Clear Form</button>
-    </div>
-
-    <div class="form-foot">
-      <span>NCPR FORM 1138, DEC 2026</span>
-      <span>PREVIOUS EDITIONS ARE DELICIOUS</span>
-      <span>Page 1 of 1</span>
-    </div>
   </form>
 </main>
 
-<footer class="site">
-  Neighborhood Commissary Patronage Review Board &middot; Not affiliated with any actual government agency, the U.S. Army,
-  or the Defense Commissary Agency. No data entered on this page leaves your device.
+<footer>
+  This survey is a joke between neighbors. It isn't affiliated with any commissary, the Defense Commissary Agency, the U.S. Army
+  or any government agency. Your answers never leave your device.
 </footer>
-
-<dialog id="result" aria-labelledby="dlg-title">
-  <div class="dlg-head" id="dlg-title">Submission Received</div>
-  <div class="dlg-body">
-    <p>Thank you, <strong id="r-name"></strong>. Your assessment has been logged under case number:</p>
-    <p class="case" id="r-case"></p>
-    <div><span class="stamp" id="r-stamp"></span></div>
-    <p id="r-finding"></p>
-    <p id="r-action"></p>
-    <p class="reveal">
-      Just kidding. This is not a real government form, nothing was sent anywhere, and nobody is in trouble.
-      Your friendly neighbor just wanted a laugh. Happy holidays! 🍗
-    </p>
-    <form method="dialog"><button class="btn-primary">Close</button></form>
-  </div>
-</dialog>
 
 <script>
   const form = document.getElementById('survey');
-  const dlg = document.getElementById('result');
-  document.getElementById('date').valueAsDate = new Date();
+  const steps = [...form.querySelectorAll('.step')];
+  const bar = document.getElementById('bar');
+  const pct = document.getElementById('pct');
+  const stepLabel = document.getElementById('step-label');
+  const last = steps.length - 1;
+  let current = 0;
 
-  form.addEventListener('submit', (e) => {
+  function show(i) {
+    steps[current].classList.remove('active');
+    current = i;
+    steps[current].classList.add('active');
+    const p = Math.round((current / last) * 100);
+    bar.style.width = p + '%';
+    pct.textContent = p + '% complete';
+    stepLabel.textContent = current === 0 || current === last
+      ? steps[current].dataset.label
+      : `Step ${current} of ${last - 1}: ${steps[current].dataset.label}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const focusable = steps[current].querySelector('h1, h2');
+    if (focusable) { focusable.tabIndex = -1; focusable.focus({ preventScroll: true }); }
+  }
+
+  function isAnswered(q) {
+    const field = q.querySelector('input:not([type=radio]):not([type=checkbox]), select');
+    if (field) return field.value.trim() !== '';
+    return !!q.querySelector('input:checked');
+  }
+
+  function validate(step) {
+    let firstBad = null;
+    step.querySelectorAll('[data-required]').forEach(q => {
+      const ok = isAnswered(q);
+      q.classList.toggle('invalid', !ok);
+      if (!ok && !firstBad) firstBad = q;
+    });
+    if (firstBad) {
+      firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const f = firstBad.querySelector('input, select');
+      if (f) f.focus({ preventScroll: true });
+      return false;
+    }
+    return true;
+  }
+
+  form.addEventListener('input', e => {
+    const q = e.target.closest('.q.invalid');
+    if (q && isAnswered(q)) q.classList.remove('invalid');
+  });
+
+  form.addEventListener('click', e => {
+    if (e.target.matches('[data-next]') && validate(steps[current])) show(current + 1);
+    if (e.target.matches('[data-back]')) show(current - 1);
+  });
+
+  form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-    const data = new FormData(form);
-    const name = (data.get('name') || 'Respondent').trim();
-    const savings = Number(data.get('savings')) || 0;
-    const gratitude = Number(data.get('gratitude')) || 1;
-    const items = data.getAll('items');
-    const restitution = data.getAll('restitution');
+    if (!validate(steps[current])) return;
 
+    const d = new FormData(form);
+    const name = (d.get('name') || 'neighbor').trim().split(/\s+/)[0];
+    const savings = Math.max(0, Number(d.get('savings')) || 0);
+    const gratitude = Number(d.get('gratitude')) || 1;
+    const nps = Number(d.get('nps'));
+    const thanks = d.getAll('thanks');
+    const bags = d.get('bags');
     const chickens = Math.max(1, Math.round(savings / 4.99));
-    const year = new Date().getFullYear();
-    const caseNo = `NCPR-${year}-${String(Math.floor(Math.random() * 900000) + 100000)}`;
-
-    let stamp, finding;
-    if (gratitude >= 5 && restitution.length >= 3) {
-      stamp = 'Exemplary';
-      finding = 'The Board finds your gratitude levels exemplary. You are hereby awarded the Order of the Rotisserie Chicken, First Class.';
-    } else if (gratitude >= 3) {
-      stamp = 'Approved';
-      finding = 'The Board finds you in substantial compliance with neighborly gratitude standards.';
-    } else {
-      stamp = 'Under Review';
-      finding = 'The Board has flagged your gratitude levels for further review. Please expect a knock on the door, possibly with a casserole.';
-    }
-
-    let action = `Based on reported savings of $${savings.toFixed(2)}, you owe the sponsor household approximately ${chickens} rotisserie chicken${chickens === 1 ? '' : 's'} worth of appreciation`;
-    if (data.get('bags') === 'mine') action += ', plus the return of all reusable grocery bags';
-    if (items.includes('coffee')) action += ', and an explanation regarding the coffee';
-    action += restitution.length
-      ? `. Your offer to "${form.querySelector(`input[value="${restitution[0]}"]`).parentElement.textContent.trim()}" has been noted and will be enforced.`
-      : '. You offered no restitution. This has been noted.';
+    const gratLabels = ['', 'Meh', 'Thankful', 'Very thankful', 'Deeply moved', 'Legendary'];
 
     document.getElementById('r-name').textContent = name;
-    document.getElementById('r-case').textContent = caseNo;
-    document.getElementById('r-stamp').textContent = stamp;
-    document.getElementById('r-finding').textContent = finding;
-    document.getElementById('r-action').textContent = action;
-    dlg.showModal();
+    document.getElementById('r-ref').textContent = 'REF #' + (Math.floor(Math.random() * 9e8) + 1e8);
+    const freqShort = ['', 'Once', 'Monthly', 'Weekly', 'Constantly', 'On standing order', 'Glovebox list'];
+    document.getElementById('r-freq').textContent = freqShort[form.freq.selectedIndex] || 'Yes';
+    document.getElementById('r-savings').textContent = '$' + savings.toLocaleString('en-US');
+    document.getElementById('r-bags').textContent = bags === 'all' ? '0' : bags === 'some' ? 'A few' : bags === 'mine' ? 'ALL' : 'Unknown';
+    document.getElementById('r-grat').textContent = gratLabels[gratitude];
+    document.getElementById('r-chickens').textContent = chickens.toLocaleString('en-US') + (chickens === 1 ? ' chicken' : ' chickens');
+
+    let verdict;
+    if (gratitude >= 4 && thanks.length >= 2) {
+      verdict = `Outstanding! You've been upgraded to Gold Neighbor status. Your offer to "${thanks[0].toLowerCase()}" has been noted and will be lovingly enforced.`;
+    } else if (thanks.length) {
+      verdict = `Great news: your shopper has been notified that you'd like to "${thanks[0].toLowerCase()}." They'll be in touch.`;
+    } else {
+      verdict = `We noticed you didn't pick a way to say thanks. No worries, your shopper will suggest one. Probably the driveway.`;
+    }
+    if (bags === 'mine') verdict += ' Also, please return the bags.';
+    if (nps >= 9) verdict += ' Thanks for the glowing recommendation, but please don\'t tell anyone else.';
+
+    document.getElementById('r-verdict').textContent = verdict;
+    show(last);
   });
 </script>
 </body>
