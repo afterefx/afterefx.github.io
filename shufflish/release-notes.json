@@ -1,4 +1,7 @@
 [
+  {"id": 3, "notes": [
+    "Your own score so far is on the table during a round, along with everyone else’s."
+  ]},
   {"id": 2, "notes": [
     "With large text, the buttons on the home screen keep their words whole."
   ]},
