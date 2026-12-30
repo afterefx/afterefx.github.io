@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boneyard</title>
+<meta name="description" content="Dominoes, for friends.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#E4F0ED">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B2127">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boneyard">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  /* The same colours as the app's Theme.kt, so nothing flashes when it takes over. */
+  :root { --room: #E4F0ED; --print: #0E2A30; --soft: #47626A; --key: #0B6B6B; --on-key: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --room: #0B2127; --print: #E8F4F2; --soft: #A6C2C4; } }
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--room); }
+  #app { position: fixed; inset: 0; }
+  #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; font: 500 19px/1.4 system-ui, sans-serif; color: var(--soft); }
+  #loading img { width: 96px; height: 96px; border-radius: 22px; }
+  #loading h1 { margin: 0; font-size: 38px; font-weight: 900; line-height: 1.1; letter-spacing: -.03em; color: var(--print); }
+  #loading p { margin: 0; max-width: 24em; }
+  #door { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 48px; }
+  #door button { font: 700 17px/1 system-ui, sans-serif; color: var(--on-key); background: var(--key); border: 0; border-radius: 16px; padding: 15px 20px; cursor: pointer; }
+  #door button:focus-visible { outline: 3px solid var(--print); outline-offset: 3px; }
+  /* What the game says for a moment, such as that an invite was copied. */
+  #note { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: calc(100% - 32px); padding: 14px 20px; border-radius: 16px; font: 600 16px/1.35 system-ui, sans-serif; color: #fff; background: #0E2A30; box-shadow: 0 4px 24px #0006; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="loading">
+  <img src="icon-192.png" alt="">
+  <h1>Boneyard</h1>
+  <p id="says" role="status">One moment…</p>
+  <div id="door"></div>
+  <noscript><p>Boneyard needs JavaScript. Turn it on for this page, then reload.</p></noscript>
+</div>
+<!-- Signs people in and starts the game, which isn't here. -->
+<script src="/play/gate.js" data-site="boneyard" data-run="boneyard.js" defer></script>
+</body>
+</html>
