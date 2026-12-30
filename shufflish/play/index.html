@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shufflish: Shanghai Rummy</title>
+<meta name="description" content="Shanghai Rummy, for friends.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0A3B22" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#051E11" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  /* The same colours as Theme.kt, so nothing flashes when the app takes over. */
+  :root { --room: #0A3B22; --print: #FFFFFF; --chalk: #D2EEDA; }
+  @media (prefers-color-scheme: dark) { :root { --room: #051E11; --print: #F3FAF4; --chalk: #B9DAC2; } }
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--room); }
+  #app { position: fixed; inset: 0; }
+  #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; font: 500 20px/1.35 system-ui, sans-serif; color: var(--chalk); }
+  #loading img { width: 96px; height: 96px; border-radius: 22px; }
+  #loading h1 { margin: 0; font-size: 38px; line-height: 1.1; color: var(--print); }
+  #door { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 48px; }
+  #door button { font: 700 18px/1 system-ui, sans-serif; color: var(--print); background: #17723F; border: 2px solid var(--print); border-radius: 10px; padding: 13px 18px; cursor: pointer; }
+  #door button:focus-visible { outline: 3px solid var(--print); outline-offset: 3px; }
+  #loading p { margin: 0; max-width: 24em; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="loading">
+  <img src="icon-192.png" alt="">
+  <h1>Shufflish</h1>
+  <p id="says" role="status">One moment…</p>
+  <div id="door"></div>
+  <noscript><p>Shufflish needs JavaScript. Turn it on for this page, then reload.</p></noscript>
+</div>
+<!-- Signs people in and starts the game, which isn't here. -->
+<script src="/play/gate.js" data-site="shufflish" data-run="shufflish.js" defer></script>
+</body>
+</html>
